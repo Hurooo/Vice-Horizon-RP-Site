@@ -61,10 +61,12 @@ function page(url, titre, texte, corps, sombre) {
  ${discord('Discord', 'btn rose')}
 </div></header>
 ${corps}
-<footer><img class="ville-nuit" src="${marque('img/marina.webp')}" alt="" width="2000" height="980" loading="lazy"><div class="large">
- <a class="marque" href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="126" height="88" loading="lazy"></a>
- <div class="liens"><div>${MENU.slice(1).map(l => lien(l)).join('')}${discord('Discord', '')}</div><div>${LEGAL.map(l => lien(l)).join('')}</div></div>
- <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re. Contact : <a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></p></div></footer>
+<footer><div class="ville-nuit"><img src="${marque('img/marina.webp')}" alt="" width="2000" height="980" loading="lazy"></div><div class="large">
+ <div class="marque"><a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="137" height="96" loading="lazy"></a><p>Serveur FiveM français, roleplay sérieux.</p></div>
+ <div><h2>Le serveur</h2>${[MENU[0], MENU[1], ['/reglement/illegal/', 'Règlement illégal'], MENU[2]].map(l => lien(l)).join('')}</div>
+ <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
+ <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
+ <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
 <script src="${marque('site.js')}"></script>
 </body></html>
 `

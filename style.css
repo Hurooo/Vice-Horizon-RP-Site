@@ -60,14 +60,17 @@ nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 .adresse code{background:#ffffff73;padding:12px 16px;border-radius:10px;font:600 15px ui-monospace,Menlo,monospace}
 
 
-footer{position:relative;overflow:hidden;font-size:15px}
-footer .ville-nuit{display:block;width:100%;height:clamp(380px,38vw,680px);object-fit:cover;object-position:50% 40%}
-footer::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--fond),#0000 32%,#0000 42%,var(--fond) 80%)}
-footer .large{position:absolute;inset:auto 0 0;z-index:1;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px;padding-bottom:28px}
-footer .marque img{height:88px;width:auto}
-footer .liens{display:grid;gap:10px}footer .liens div{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-end}
-footer .liens a{text-decoration:none;font-weight:500}footer .liens div+div{color:var(--gris);font-size:14px}footer a:hover{text-decoration:underline}
-footer .legal{flex-basis:100%;font-size:13px;color:var(--gris);border-top:1px solid #ffffff24;padding-top:18px}
+footer{font-size:15px}
+footer .ville-nuit{position:relative}
+footer .ville-nuit img{width:100%;height:clamp(260px,30vw,560px);object-fit:cover;object-position:50% 45%}
+footer .ville-nuit::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--fond),#0000 35%,#0000 62%,var(--fond))}
+footer .large{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,auto);gap:40px clamp(32px,6vw,88px);padding-block:36px 32px}
+footer .marque img{height:96px;width:auto}footer .marque p{color:var(--gris);margin-top:14px;max-width:26ch}
+footer h2{font-size:16px;line-height:1.3;font-weight:600;margin-bottom:12px}
+footer .large>div>a:not(.btn){display:block;width:fit-content;padding:5px 0;color:var(--gris);text-decoration:none}
+footer .large>div>a:not(.btn):hover{color:var(--rose)}
+footer .venir .btn{margin-bottom:10px}
+footer .legal{grid-column:1/-1;font-size:13px;color:var(--gris);border-top:1px solid var(--ligne);padding-top:20px}
 
 .page{padding-block:56px 90px}
 .regles{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;margin-top:40px}
@@ -97,7 +100,7 @@ footer .legal{flex-basis:100%;font-size:13px;color:var(--gris);border-top:1px so
 /* Le règlement illégal : tout en noir et blanc, comme son logo. */
 .sombre{--fond:#050505;--carte:#121212;--ligne:#292929;--ink:#f4f4f4;--gris:#b0b0b0;--rose:#f4f4f4;--orange:#fff}
 .sombre .rose{color:#050505}.sombre .rose:hover{background:#cfcfcf}
-.sombre footer .ville-nuit{filter:grayscale(1)}
+.sombre footer .ville-nuit img{filter:grayscale(1)}
 .ombre{position:relative;overflow:hidden;border-bottom:1px solid var(--ligne)}
 .ombre .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.75}
 .ombre::after{content:"";position:absolute;inset:0;background:linear-gradient(#05050566,#050505)}
@@ -125,7 +128,7 @@ footer .legal{flex-basis:100%;font-size:13px;color:var(--gris);border-top:1px so
  .ville{padding-top:56px}.plans{grid-template-columns:minmax(0,1fr);gap:32px}.plans figure:nth-child(n){grid-column:1/-1}
  .entrer .large,.regles{grid-template-columns:minmax(0,1fr);gap:28px}
  .ombre .large{flex-direction:column;align-items:start;gap:24px;padding-block:40px 32px}.ombre .large img{width:200px}.regles>div{min-width:0}
- footer .ville-nuit{height:560px;object-position:52% 0}footer::after{background:linear-gradient(var(--fond),#0000 20%,#0000 28%,var(--fond) 56%)}footer .large{flex-direction:column;align-items:start}footer .liens div{justify-content:flex-start}footer .liens a{padding:4px 0}
+ footer .large{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}footer .marque,footer .venir{grid-column:1/-1}footer .large>div>a:not(.btn){padding:8px 0}
  .rayons,.etapes{grid-template-columns:minmax(0,1fr)}.bloc{margin-top:48px}
  .regles aside{display:flex;overflow-x:auto;position:static}.regles aside a{flex:none}
 }
