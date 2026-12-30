@@ -16,10 +16,11 @@ async function lire(adresse) {
 }
 
 module.exports = async (req, res) => {
-  const adresse = (process.env.SERVEUR || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '')
+  const adresse = (process.env.SERVEUR || '').replace(/[\s"'`]/g, '').replace(/^https?:\/\//i, '').replace(/\/+$/, '')
   const regle = /^[a-z0-9.-]+:\d{2,5}$/i.test(adresse)
   const s = regle ? await lire(adresse) : null
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('Vercel-CDN-Cache-Control', 'max-age=30, stale-while-revalidate=60')
-  res.status(200).json({ regle, ouvert: !!s, joueurs: 0, max: 0, heure: '', ...s })
+  // reglage : dit ce qui ne va pas, jamais l'adresse.
+  res.status(200).json({ reglage: regle ? 'ok' : adresse ? 'illisible' : 'absent', regle, ouvert: !!s, joueurs: 0, max: 0, heure: '', ...s })
 }
