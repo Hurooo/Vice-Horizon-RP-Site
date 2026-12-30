@@ -113,3 +113,4 @@ footer .legal{flex-basis:100%;font-size:13px}
  .regles aside{display:flex;overflow-x:auto;position:static}.regles aside a{flex:none}
 }
 @media(max-width:460px){header .large{padding-inline:12px;gap:4px}header img{height:34px}nav a{padding:10px 5px;font-size:13px}}
+@media(max-width:350px){nav a:first-child{display:none}}

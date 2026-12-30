@@ -66,12 +66,12 @@ function page(url, titre, texte, corps) {
 <meta name="theme-color" content="#0e0b10">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
 <meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/avion.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/icone.png"><link rel="apple-touch-icon" href="/img/icone.png">
+<link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
 <link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${marque('style.css')}">
 </head><body${url === '/' ? '' : ' class="dans"'}>
 <header><div class="large">
- <a href="/" aria-label="Accueil"><img src="/img/logo.png" alt="Vice Horizon" width="71" height="52"></a>
+ <a href="/" aria-label="Accueil"><img src="${marque('img/logo.png')}" alt="Vice Horizon" width="74" height="52"></a>
  <nav>${MENU.map(l => lien(l, url)).join('')}</nav>
  ${discord('Discord', 'btn rose')}
 </div></header>
