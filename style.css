@@ -26,7 +26,7 @@ nav a{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500}
 nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 
 .tete{position:relative;height:min(calc(100vh - 84px),860px);min-height:600px;overflow:hidden;background:var(--fond)}
-.tete img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.tete img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .tete::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e0b1000 50%,#0e0b10d9 84%,#0e0b10)}
 .tete .large{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:end;justify-content:space-between;gap:32px;padding-bottom:36px}
 .tete p{font-size:18px;margin:12px 0 24px;max-width:34ch}
@@ -98,7 +98,7 @@ footer .legal{flex-basis:100%;font-size:13px}
  header .large{gap:10px;height:72px}header img{height:42px}nav{gap:0}nav a{padding:10px 9px;font-size:14px}
  header .btn{display:none}nav{margin:0 0 0 auto}
  .tete{height:auto;min-height:0;display:flex;flex-direction:column;background:var(--fond)}
- .tete img{position:static;height:auto;aspect-ratio:4/3;object-position:50% 0}
+ .tete img{position:static;height:auto;aspect-ratio:4/3;object-position:50% 50%}
  .tete::after{height:auto;aspect-ratio:4/3;inset:0 0 auto;background:linear-gradient(#0e0b1000 70%,#0e0b10)}
  .tete .large{position:relative;margin-top:-34px;flex-direction:column;align-items:stretch;gap:26px;width:100%}
  .direct{width:100%}.actions .btn{flex:1 1 100%}

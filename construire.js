@@ -102,9 +102,9 @@ const PLANS = [
 ]
 page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
  <section class="tete">
-  <img src="${marque('img/fond.jpg')}" alt="Vice Horizon : des habitants et des shérifs devant la ville, au coucher du soleil" width="1672" height="941">
+  <img src="${marque('img/fond.jpg')}" alt="La ville de nuit : un quartier vu du ciel et un carrefour aux lumières violettes" width="1912" height="1080">
   <div class="large">
-   <div><h1>Serveur FiveM français</h1><p>Roleplay sérieux, entrée par notre Discord.</p>
+   <div><h1>Vice Horizon RP</h1><p>Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.</p>
     <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
    <div class="direct" id="direct" hidden>
     <div class="vu"><span class="gris">En ville maintenant</span><br><b id="nb">0</b> <span id="mot">joueur</span>
