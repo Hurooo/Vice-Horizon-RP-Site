@@ -65,7 +65,7 @@ function page(url, titre, texte, corps) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e0b10">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
-<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/fond.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/drift.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
 <link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${marque('style.css')}">
@@ -102,7 +102,8 @@ const PLANS = [
 ]
 page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
  <section class="tete">
-  <img src="${marque('img/fond.jpg')}" alt="La marina de nuit : un yacht à quai, des palmiers et les tours de la ville" width="2000" height="1058">
+  <video poster="${marque('img/drift.jpg')}" autoplay loop muted playsinline aria-label="Une voiture en plein drift sur le port">
+   <source src="${marque('img/drift-petit.mp4')}" type="video/mp4" media="(max-width:820px)"><source src="${marque('img/drift.mp4')}" type="video/mp4"></video>
   <div class="large">
    <div><h1>Vice Horizon RP</h1><p>Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.</p>
     <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>

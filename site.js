@@ -40,4 +40,7 @@ if (copier) copier.onclick = async () => {
     catch { getSelection().selectAllChildren($('cx')); copier.textContent = 'Sélectionné'; }
     setTimeout(() => copier.textContent = 'Copier', 1800);
 };
+// Pas de vidéo qui tourne pour ceux qui ont demandé moins d'animations.
+const fond = document.querySelector('.tete video');
+if (fond && matchMedia('(prefers-reduced-motion:reduce)').matches) { fond.autoplay = false; fond.pause(); }
 }
