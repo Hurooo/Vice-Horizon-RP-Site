@@ -1,0 +1,9 @@
+# Les nouveautés du site : seulement ce qu'un joueur peut savoir.
+# JJ/MM/AAAA | Titre | Détail facultatif. La plus récente en haut.
+25/12/2026 | Police : les patrouilles sur la tablette | Les équipes se forment et se suivent depuis la tablette.
+25/12/2026 | La police contrôle les sorties de la ville | Des postes de contrôle sur les routes.
+25/12/2026 | Une nouvelle caserne pour les pompiers à El Burro |
+25/12/2026 | Neuf nouveaux lieux | Tunnel, postes de contrôle, île, skate park, basket.
+25/12/2026 | « Pendant votre absence » | L'écran du personnage dit ce qui est arrivé depuis votre dernière venue.
+25/12/2026 | Une arrivée en ville sans coupure |
+25/12/2026 | Nouvel écran de chargement | Le logo VH et de la musique.

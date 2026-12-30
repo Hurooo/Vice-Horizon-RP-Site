@@ -1,0 +1,172 @@
+// Écrit les pages du site dans sortie/. Lancé par Vercel à chaque publication. À la main : node construire.js
+const fs = require('fs'), path = require('path'), crypto = require('crypto')
+const ici = f => path.join(__dirname, f), sortie = ici('sortie')
+const lire = f => { try { return fs.readFileSync(f, 'utf8') } catch { return '' } }
+const e = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const lignes = t => e(t).replace(/\r?\n/g, '<br>')
+
+// reglages.json. Un réglage Vercel du même nom, en majuscules, passe devant : DISCORD, CONNEXION, EDITEUR...
+const C = JSON.parse(lire(ici('reglages.json')))
+for (const k in C) C[k] = String(process.env[k.toUpperCase()] ?? C[k]).trim()
+// Chez Vercel, l'adresse est celle du projet : vercel.app, puis le vrai domaine une fois ajouté.
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) C.site = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+for (const k of ['site', 'discord', 'reglement_complet']) if (C[k] && !C[k].startsWith('https://')) throw new Error(`${k} : le lien doit commencer par https://`)
+const LEGAL = C.editeur && C.hebergeur
+const FILM = fs.existsSync(ici('img/bande-annonce.mp4'))
+const marque = f => `/${f}?${crypto.createHash('sha1').update(fs.readFileSync(ici(f))).digest('hex').slice(0, 8)}`
+
+const ICONES = {
+  car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  house: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'paw-print': '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/>',
+  'rectangle-ellipsis': '<rect width="20" height="12" x="2" y="6" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/>',
+}
+const icone = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n]}</svg>`
+
+// Les textes --------------------------------------------------------------------------------
+
+// reglement.txt : « # Chapitre », « ## Règle », puis le texte.
+function reglement() {
+  const l = []
+  for (let t of lire(ici('reglement.txt')).split(/\r?\n/)) {
+    t = t.trim()
+    if (t.startsWith('## ')) { if (!l.length) l.push({ nom: 'Les bases', regles: [] }); l.at(-1).regles.push({ nom: t.slice(3), texte: [] }) }
+    else if (t.startsWith('# ')) l.push({ nom: t.slice(2), regles: [] })
+    else if (t && l.at(-1)?.regles.length) l.at(-1).regles.at(-1).texte.push(t)
+  }
+  return l
+}
+// nouveautes.txt : « 25/12/2026 | Titre | Détail facultatif ».
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+const NOUVEAUTES = lire(ici('nouveautes.txt')).split(/\r?\n/).flatMap(l => {
+  const [le, titre, detail = ''] = l.split('|').map(x => x.trim()), d = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(le)
+  return d && titre && MOIS[d[2] - 1] ? [{ le: `${d[1] === '01' ? '1er' : +d[1]} ${MOIS[d[2] - 1]} ${d[3]}`, titre, detail }] : []
+}).slice(0, 40)
+const notes = l => `<ul class="notes">${l.map(n => `<li><time>${e(n.le)}</time><div><h3>${e(n.titre)}</h3>${n.detail ? `<p>${e(n.detail)}</p>` : ''}</div></li>`).join('')}</ul>`
+
+// Le cadre ----------------------------------------------------------------------------------
+
+// La ligne des toits, toujours la même.
+function toits() {
+  let d = 'M0 110', x = 0, s = 7
+  const h = () => (s = (s * 73 + 41) % 997) / 997
+  while (x < 1280) { const w = Math.round(16 + h() * 34); d += `V${Math.round(100 - h() * (24 + 56 * Math.sin(x / 1280 * Math.PI)))}h${w}`; x += w }
+  return d
+}
+const MENU = [['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique'], ['/nouveautes/', 'Nouveautés']]
+const lien = ([u, n], ici) => `<a href="${u}"${u === ici ? ' aria-current="page"' : ''}>${n}</a>`
+const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
+
+function page(url, titre, texte, corps) {
+  const html = `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>${e(titre)}</title>
+<meta name="description" content="${e(texte)}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0b10">
+<meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
+<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/avion.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icone.png"><link rel="apple-touch-icon" href="/img/icone.png">
+<link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${marque('style.css')}">
+</head><body${url === '/' ? '' : ' class="dans"'}>
+<header><div class="large">
+ <a href="/" aria-label="Accueil"><img src="/img/logo.png" alt="Vice Horizon" width="71" height="52"></a>
+ <nav>${MENU.map(l => lien(l, url)).join('')}</nav>
+ ${discord('Discord', 'btn rose')}
+</div></header>
+${corps}
+<footer><svg viewBox="0 0 1280 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a070b" d="${toits()}V110z"/></svg><div class="bas"><div class="large">
+ ${MENU.slice(1).map(l => lien(l)).join('')}${discord('Discord', '')}${LEGAL ? lien(['/mentions-legales/', 'Mentions légales']) : ''}
+ <p class="legal">Vice Horizon RP est un projet de joueurs, sans lien avec Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></div></footer>
+<script src="${marque('site.js')}"></script>
+</body></html>
+`
+  const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
+  fs.mkdirSync(path.dirname(f), { recursive: true })
+  fs.writeFileSync(f, html)
+}
+
+// Les pages ---------------------------------------------------------------------------------
+
+fs.rmSync(sortie, { recursive: true, force: true })
+for (const f of ['img', 'police', 'style.css', 'site.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+
+const PLANS = [
+  ['police', 'Police et secours', 'LSPD, BCSO, SAMS et pompiers. Patrouilles, dispatch, interventions et enquêtes.'],
+  ['braquage', 'Illégal', 'Gangs, territoires et braquages à préparer en équipe.'],
+  ['lowrider', 'Custom', 'Un atelier tenu par des joueurs : peinture, moteur, suspensions.'],
+  ['course', 'Courses de rue', 'On se retrouve la nuit, on mise, et la police peut arriver.'],
+  ['cafe', 'Commerces', 'Restaurants, concession, salon de coiffure, tatoueur : chaque patron gère son affaire.'],
+  ['route', 'Hors de la ville', 'Pêche, chasse, camping et postes de contrôle sur les routes du désert.'],
+]
+page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
+ <section class="tete">
+  <video src="/img/avion.mp4" poster="/img/avion.jpg" autoplay muted playsinline aria-label="Un avion se pose au coucher du soleil"></video>
+  <div class="large">
+   <div><h1>Vice Horizon RP</h1><p>Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.</p>
+    <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
+   <div class="direct" id="direct" hidden>
+    <div class="vu"><span class="gris">En ville maintenant</span><br><b id="nb">0</b> <span id="mot">joueur</span>
+     <progress id="jauge" max="1" value="0" aria-label="Places prises"></progress>
+     <div class="fin"><span>Serveur ouvert</span><span id="heure"></span></div></div>
+    <p class="pas">Le serveur est fermé pour le moment.</p></div>
+  </div>
+ </section>
+ <section class="ville large"><h2>Ce qu'on peut y vivre</h2><div class="plans">${PLANS.map(p => `
+  <figure><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
+ </div></section>
+ <section class="entrer" id="entrer"><div class="large">
+  <div><h2>Entrer en ville</h2><p>Tout passe par notre Discord. Il faut GTA V sur PC et FiveM.</p>${discord('Ouvrir le Discord', 'btn') || '<p><strong>Le lien du Discord arrive bientôt.</strong></p>'}</div>
+  <ol>
+   <li><h3>Rejoignez le Discord</h3>C'est là que sont le staff, les annonces et les tickets.</li>
+   <li><h3>Acceptez le <a href="/reglement/">règlement</a></h3>Dans le salon « devenir-citoyen ». Vous recevez le rôle Citoyen.</li>
+   <li><h3>Connectez-vous</h3>${C.connexion ? `Dans FiveM, touche F8, puis collez cette ligne&nbsp;:<div class="adresse"><code id="cx">${e(C.connexion)}</code><button class="btn" id="copier">Copier</button></div>` : "Dans FiveM, avec l'adresse donnée sur le Discord."}</li>
+  </ol></div></section>
+ ${NOUVEAUTES.length ? `<section class="neuf large"><div><h2>Dernières nouveautés</h2><a href="/nouveautes/">Toutes les nouveautés</a></div>${notes(NOUVEAUTES.slice(0, 4))}</section>` : '<div class="vide"></div>'}
+</main>${FILM ? '<dialog id="film" aria-label="Bande-annonce"><video controls playsinline preload="none" src="/img/bande-annonce.mp4" poster="/img/avion.jpg"></video><button class="btn rose" id="fermer">Fermer</button></dialog>' : ''}`)
+
+const R = reglement()
+page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page"><h1>Règlement</h1><p class="gris">${C.reglement_complet ? "L'essentiel est ici. En entrant en ville, vous acceptez le règlement complet." : "En entrant en ville, vous l'acceptez."}</p>
+${C.reglement_complet ? `<p><a class="btn rose" href="${e(C.reglement_complet)}" rel="noopener">Lire le règlement complet</a></p>` : ''}
+<div class="regles">${R.length > 1 ? `<aside>${R.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>` : ''}
+<div>${R.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.regles.map(y => `<article><h3>${e(y.nom)}</h3>${y.texte.map(t => `<p>${e(t)}</p>`).join('')}</article>`).join('')}</section>`).join('')}</div></div>
+</main>`)
+
+// Les rayons de la boutique en jeu. À changer si elle vend autre chose.
+const RAYONS = [
+  ['car', 'Véhicules', 'Couleur au choix. Chacun s\'essaie gratuitement avant de payer.'],
+  ['house', 'Logements', 'À vous, sans loyer.'],
+  ['paw-print', 'Animaux', 'Un compagnon à vos côtés, avec le nom que vous voulez.'],
+  ['rectangle-ellipsis', 'Plaques', 'Vos lettres sur un de vos véhicules.'],
+]
+page('/boutique/', 'Boutique, Vice Horizon RP', 'Les packs de coins de Vice Horizon RP, à dépenser en jeu.', `<main class="large page"><h1>Boutique</h1><p class="gris">Prenez des coins ici, dépensez-les en ville.</p>
+<section id="packs" class="packs" aria-live="polite"><p class="gris">Chargement des packs…</p></section>
+<noscript><p>Activez JavaScript pour voir les packs.</p></noscript>
+<section class="bloc"><h2>Ce que vos coins achètent</h2><ul class="rayons">${RAYONS.map(r => `<li>${icone(r[0])}<div><h3>${r[1]}</h3><p>${r[2]}</p></div></li>`).join('')}</ul></section>
+<section class="bloc"><h2>Comment ça marche</h2><ol class="etapes">
+ <li><h3>Choisissez un pack</h3><p>Le paiement se fait sur Tebex. Connectez-vous avec le compte Cfx.re qui vous sert à jouer.</p></li>
+ <li><h3>Recevez vos coins</h3><p>Ils arrivent tout seuls. Le solde suit votre compte, pas votre personnage.</p></li>
+ <li><h3>Dépensez-les en jeu</h3><p>Écrivez <code>/boutique</code>, ou Alt + clic sur vous, puis Boutique.</p></li>
+</ol></section>
+<section class="bloc texte"><h2>Bon à savoir</h2>
+<p>Un véhicule, un logement ou un animal de la boutique ne se revend pas contre l'argent du jeu.</p>
+<p>Si un paiement est remboursé, les coins du pack sont repris, même déjà dépensés.</p>
+<p>Un souci avec un achat ? Ouvrez un ticket sur ${discord('notre Discord', '') || 'notre Discord'}.</p></section>
+</main>`)
+
+page('/nouveautes/', 'Nouveautés, Vice Horizon RP', 'Ce qui a changé en ville, jour après jour.', `<main class="large page"><h1>Nouveautés</h1><p class="gris">Ce qui a changé en ville, jour après jour.</p>
+${NOUVEAUTES.length ? notes(NOUVEAUTES) : '<p>Rien à afficher pour le moment. Les annonces sont sur le Discord.</p>'}
+</main>`)
+
+if (LEGAL) page('/mentions-legales/', 'Mentions légales, Vice Horizon RP', 'Éditeur, hébergeur et données personnelles.', `<main class="large page texte"><h1>Mentions légales</h1>
+<h2>Éditeur</h2><p>${lignes(C.editeur)}</p>${C.contact ? `<p>Contact : <a href="mailto:${e(C.contact)}">${e(C.contact)}</a></p>` : ''}
+<h2>Hébergeur</h2><p>${lignes(C.hebergeur)}</p>
+<h2>Paiements</h2><p>Les packs de coins sont payés sur le site de Tebex, avec ses propres conditions. Ce site ne reçoit aucune donnée de paiement.</p>
+<h2>Données personnelles</h2><p>Ce site n'a ni compte, ni formulaire, ni cookie, ni mesure d'audience. L'hébergeur garde un journal technique des visites, avec les adresses IP, pour la sécurité.</p>
+<h2>Marques</h2><p>Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé ni géré par Rockstar Games, Take-Two Interactive ou Cfx.re. Grand Theft Auto est une marque de Take-Two Interactive.</p>
+</main>`)
+
+page('/404.html', 'Page introuvable, Vice Horizon RP', "Cette page n'existe pas.", `<main class="large page"><h1>Page introuvable</h1><p class="gris">L'adresse a changé ou n'existe pas.</p><p><a class="btn rose" href="/">Revenir à l'accueil</a></p></main>`)
+
+console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles.length, 0)} règles, ${NOUVEAUTES.length} nouveautés, mentions légales ${LEGAL ? 'affichées' : 'cachées (editeur est vide)'}.`)

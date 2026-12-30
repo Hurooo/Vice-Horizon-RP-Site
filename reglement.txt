@@ -1,0 +1,11 @@
+# Les bases
+## Jouez votre rôle
+En ville, vous êtes votre personnage. Les questions hors du jeu attendent la fin de la scène.
+## Tenez à votre vie
+Une arme pointée sur vous fait peur. Agissez comme si vous n'aviez qu'une vie.
+## Pas de mort gratuite
+Blesser ou tuer quelqu'un demande une raison, jouée avant.
+## Conduisez comme en vrai
+Un accident vous blesse et abîme la voiture. On ne repart pas comme si de rien n'était.
+## Respectez les joueurs
+Les personnages peuvent se détester, pas les personnes derrière l'écran.
