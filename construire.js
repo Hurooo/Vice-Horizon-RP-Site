@@ -37,13 +37,6 @@ function reglement() {
 }
 // Le cadre ----------------------------------------------------------------------------------
 
-// La ligne des toits, toujours la même.
-function toits() {
-  let d = 'M0 110', x = 0, s = 7
-  const h = () => (s = (s * 73 + 41) % 997) / 997
-  while (x < 1280) { const w = Math.round(16 + h() * 34); d += `V${Math.round(100 - h() * (24 + 56 * Math.sin(x / 1280 * Math.PI)))}h${w}`; x += w }
-  return d
-}
 const MENU = [['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique']]
 const LEGAL = [['/mentions-legales/', 'Mentions légales'], ['/conditions/', "Conditions d'utilisation"], ['/confidentialite/', 'Confidentialité'], ['/cookies/', 'Cookies']]
 const lien = ([u, n], ici) => `<a href="${u}"${u === ici || (u !== '/' && ici?.startsWith(u)) ? ' aria-current="page"' : ''}>${n}</a>`
@@ -68,9 +61,10 @@ function page(url, titre, texte, corps, sombre) {
  ${discord('Discord', 'btn rose')}
 </div></header>
 ${corps}
-<footer><svg viewBox="0 0 1280 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a070b" d="${toits()}V110z"/></svg><div class="bas"><div class="large">
- ${MENU.slice(1).map(l => lien(l)).join('')}${discord('Discord', '')}${LEGAL.map(l => lien(l)).join('')}
- <p class="legal">Vice Horizon RP est un projet de joueurs, sans lien avec Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></div></footer>
+<footer><img class="ville-nuit" src="${marque('img/marina.webp')}" alt="" width="2000" height="980" loading="lazy"><div class="large">
+ <a class="marque" href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="126" height="88" loading="lazy"></a>
+ <div class="liens"><div>${MENU.slice(1).map(l => lien(l)).join('')}${discord('Discord', '')}</div><div>${LEGAL.map(l => lien(l)).join('')}</div></div>
+ <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re. Contact : <a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></p></div></footer>
 <script src="${marque('site.js')}"></script>
 </body></html>
 `
