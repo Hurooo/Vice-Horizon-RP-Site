@@ -103,7 +103,7 @@ const PLANS = [
 page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
  <section class="tete">
   <video poster="${marque('img/drift.jpg')}" autoplay loop muted playsinline aria-label="Une voiture en plein drift sur le port">
-   <source src="${marque('img/drift-petit.mp4')}" type="video/mp4" media="(max-width:820px)"><source src="${marque('img/drift.mp4')}" type="video/mp4"></video>
+   <source src="${marque('img/drift-petit.mp4')}" type="video/mp4" media="(max-width:820px)"><source src="${marque('img/drift-grand.mp4')}" type="video/mp4" media="(min-width:1700px)"><source src="${marque('img/drift.mp4')}" type="video/mp4"></video>
   <div class="large">
    <div><h1>Vice Horizon RP</h1><p>Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.</p>
     <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
