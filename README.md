@@ -7,6 +7,7 @@ Accueil, règlement, boutique et mentions légales. HTML, CSS et JavaScript simp
 ## Changer le site
 
 - **Règlement** : `reglement.txt`. `# Chapitre`, `## Règle`, puis le texte.
+- **Règlement illégal** : `illegal.txt`. `# Chapitre`, `- ` règle, `-- ` détail, `! ` phrase mise en avant.
 - **Discord, règlement complet, connexion** : `reglages.json`. Une ligne vide cache ce qui va avec.
 - **Mentions légales, conditions, confidentialité, cookies** : le dossier `legal/`. `# Titre`, `- ` pour une liste.
 

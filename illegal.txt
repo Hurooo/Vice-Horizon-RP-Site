@@ -1,0 +1,83 @@
+Vice Horizon RP est un serveur réalisé par des joueurs, pour des joueurs, afin de rendre plaisants le gameplay, l'immersion et le RP sur FiveM.
+Sur Vice Horizon, l'illégal, avec le LSPD, est un élément central du RP. La règle est simple : RP is RP. Tout est réglable en RP, c'est donc à vous de jouer, scénariser, régler et améliorer vos scènes dans votre RP.
+! Vous êtes là pour jouer et faire jouer les autres. Faites preuve de fair-play en toute circonstance.
+# Les activités
+- Vente de drogue
+- Cambriolages
+- Conteneurs
+- Go Fast
+- Bijouterie
+- Fleeca
+- Union Depository
+- Laboratoires de drogue
+- Évènements illégaux
+# Les braquages
+- Braquer un joueur effectuant son activité professionnelle est interdit. Il est également interdit d'appeler ou de faire appeler un employé pour le braquer (exception si c'est dans le but de cibler une personne).
+- Lors d'un braquage, vous pouvez saisir le téléphone pour le regarder, mais vous devez le restituer.
+- Vous ne pouvez pas prendre plus de 50 % de l'inventaire d'un joueur (argent compris). Il est autorisé de prendre l'arme d'un joueur, tant que la logique RP suit (vous n'allez pas prendre une MP5 sur un joueur lambda que vous avez braqué pour le dépouiller ; en revanche, s'il a un Glock ou une arme de poing, c'est OK).
+- Il est interdit de forcer un joueur à sortir de l'argent et des items de son compte ou d'un coffre.
+- Les contre-braquages sont autorisés, sauf pour l'Union Depository.
+- Il est interdit d'utiliser des otages complices ou des concitoyens (APU et autres).
+# Union Depository
+- L'Union Depository ne peut être braqué que lors d'évènements, en échange d'une grosse récompense.
+- Il faut obligatoirement des otages afin de réaliser le braquage.
+# Limites par braquage
+- Il est obligatoire d'attendre les forces de l'ordre 5 minutes pour les activités illégales (10 minutes pour les bijouteries et Fleeca).
+# Horaires de l'illégal
+- L'illégal est autorisé de 13 h à 2 h, heure de Paris. Ceci inclut les cambriolages, Go Fast, braquages et laboratoires (hormis les tournées).
+- Les actions illégales sont interdites 30 minutes avant et 30 minutes après un reboot.
+- Les conflits entre groupes n'ont pas d'heures imposées. Cependant, essayez de ne pas les éterniser sur les soirées : le légal et les entreprises doivent vivre aussi.
+# Les groupes
+- Les gangs sont limités à 25 places.
+- Les organisations sont limitées à 20 places.
+- Les petites frappes sont des groupes n'ayant pas encore de business, ou des indépendants qui cherchent à faire de l'illégal.
+- Pour posséder des business, jouez votre RP. Un délai de deux semaines est nécessaire avant de pouvoir en posséder : pour les nouveaux groupes, afin de s'habituer au système illégal, et pour les groupes ayant wipe, afin de garder une certaine cohérence.
+# Course-poursuite
+- Lors d'une course-poursuite, les plans mule sont autorisés au bout de 5 minutes. Les plans récup et plans pneu sont, eux, autorisés au bout de 10 minutes.
+- Veuillez rester cohérents sur la conduite de vos véhicules (mettre des pneus tout-terrain sur une hypercar ne vous permet pas d'aller en off-road).
+- L'utilisation d'une moto pour les délits n'est autorisée qu'aux MC (hormis la vente de drogue).
+# Ventes de drogue
+- La vente de drogue depuis un véhicule est interdite.
+- La vente de drogue doit rester cohérente (vous n'allez pas vendre devant un commissariat).
+# Conflits entre groupes
+- Le CVC est strictement interdit sur le serveur.
+- Lors de poursuites entre deux groupes, les groupes doivent se séparer. Les chasseurs peuvent se rassembler si un véhicule chassé est retrouvé. Aux chassés de faire preuve d'innovation pour ne pas se faire braquer.
+- Les MC sont limités à 2 véhicules maximum par convoi. Le reste doit suivre en moto (hors cas exceptionnel vu avec le staff).
+- Votre conflit n'est pas éternel. S'il y a eu un gunfight entre votre groupe et un autre, inutile de s'acharner : le reste du plateau est aussi à jouer.
+# Torture
+Les scènes de torture sont autorisées sur le serveur, dans des cadres précis :
+- L'accord du joueur en face est nécessaire.
+- Le respect du joueur en face. Les scènes de torture ont des buts : informations, récompense, etc. Elles ne sont pas là pour humilier.
+- Seule la torture est autorisée. Les mutilations ou viols sont strictement prohibés.
+# Alliances
+- Les alliances entre groupes sont autorisées sur les livraisons et sur les guerres, si la logique RP suit (besoin d'aide, accord commercial, etc.).
+- Un gang ne peut pas s'allier avec un autre gang.
+- Un MC ne peut pas s'allier avec un autre MC.
+- Une organisation ne peut pas s'allier avec une autre organisation.
+# Drive-by
+- Le drive-by est le fait de tirer depuis un véhicule.
+- Les drive-by sont autorisés mais doivent absolument être revendiqués.
+- Le but du drive-by est de tirer en l'air, de faire peur, pas de tuer.
+# Laboratoires
+- Il existe trois laboratoires sur Vice Horizon : marijuana, ecstasy, cocaïne.
+- Le laboratoire est la source de revenus principale d'un groupe.
+- Il est possible d'attaquer un laboratoire adverse, de la même drogue ou non. Pour cela, il faut soumettre un dossier au staff avec des preuves (idem pour le LSPD) :
+-- la position du laboratoire ;
+-- les matières premières permettant de fabriquer la drogue ;
+-- la drogue fabriquée dans le labo.
+- Si le dossier est accepté, le groupe attaquant doit prévenir le groupe défenseur lors d'une scène (appel, RDV). La date est programmée entre les groupes, et le staff doit être prévenu.
+- Lors de la scène d'attaque, un gunfight doit avoir lieu :
+-- si le dernier debout est un défenseur, le groupe défenseur garde le labo ;
+-- si le dernier debout est un attaquant, le groupe défenseur perd le labo ;
+-- si le dernier debout est un LSPD, le groupe défenseur perd son labo.
+- Si le gagnant est un défenseur, il peut changer la position de son laboratoire gratuitement, et bénéficie d'une protection de deux semaines.
+- Si le gagnant est un attaquant, il doit garder la position de son laboratoire, ou peut la changer moyennant finance, et bénéficie d'une protection d'une semaine.
+- Le léchage de mur pour trouver des « portes » est strictement interdit et fortement sanctionné.
+# Four
+- Seul un gang peut ouvrir un four, afin de ravitailler les petites frappes.
+- Les gangs doivent absolument revendiquer leur four.
+- Un four peut être installé aux abords de leur quartier.
+# Infiltration
+Les infiltrations inter-groupes illégaux sont strictement interdites. Chaque projet doit être respecté pour ne pas ruiner le travail d'écriture et d'organisation des autres.
+# Hiérarchie
+Sur Vice Horizon, il n'y a pas de hiérarchie illégale : aux groupes de s'imposer et de montrer qui est capable de proposer du gameplay et des scènes. Seul le GM est au-dessus de tous, afin de garder un équilibre sur le plateau.

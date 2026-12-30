@@ -2,7 +2,8 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto')
 const ici = f => path.join(__dirname, f), sortie = ici('sortie')
 const lire = f => { try { return fs.readFileSync(f, 'utf8') } catch { return '' } }
-const e = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+// Échappe, et colle les « : ; ! ? » au mot d'avant.
+const e = t => String(t).replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 
 // reglages.json. Un réglage Vercel du même nom, en majuscules, passe devant : DISCORD, CONNEXION...
 const C = JSON.parse(lire(ici('reglages.json')))
@@ -45,24 +46,24 @@ function toits() {
 }
 const MENU = [['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique']]
 const LEGAL = [['/mentions-legales/', 'Mentions légales'], ['/conditions/', "Conditions d'utilisation"], ['/confidentialite/', 'Confidentialité'], ['/cookies/', 'Cookies']]
-const lien = ([u, n], ici) => `<a href="${u}"${u === ici ? ' aria-current="page"' : ''}>${n}</a>`
+const lien = ([u, n], ici) => `<a href="${u}"${u === ici || (u !== '/' && ici?.startsWith(u)) ? ' aria-current="page"' : ''}>${n}</a>`
 const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
 
-function page(url, titre, texte, corps) {
+function page(url, titre, texte, corps, sombre) {
   const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>${e(titre)}</title>
 <meta name="description" content="${e(texte)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0e0b10">
+<meta name="theme-color" content="${sombre ? '#050505' : '#0e0b10'}">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
 <meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/drift.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
 <link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${marque('style.css')}">
-</head><body>
+</head><body${sombre ? ' class="sombre"' : ''}>
 <header><div class="large">
- <a href="/" aria-label="Accueil"><img src="${marque('img/logo.png')}" alt="Vice Horizon" width="74" height="52"></a>
+ <a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="74" height="52"></a>
  <nav>${MENU.map(l => lien(l, url)).join('')}</nav>
  ${discord('Discord', 'btn rose')}
 </div></header>
@@ -118,12 +119,42 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
  <div class="vide"></div>
 </main>${FILM ? '<dialog id="film" aria-label="Bande-annonce"><video controls playsinline preload="none" src="/img/bande-annonce.mp4"></video><button class="btn rose" id="fermer">Fermer</button></dialog>' : ''}`)
 
+// Les deux règlements, l'un à côté de l'autre.
+const ongletsRegles = u => `<div class="onglets">${[['/reglement/', 'Général'], ['/reglement/illegal/', 'Illégal']].map(([l, n]) => `<a href="${l}"${l === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`
 const R = reglement()
-page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page"><h1>Règlement</h1><p class="gris">${C.reglement_complet ? "L'essentiel est ici. En entrant en ville, vous acceptez le règlement complet." : "En entrant en ville, vous l'acceptez."}</p>
+page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page">${ongletsRegles('/reglement/')}<h1>Règlement</h1><p class="gris">${C.reglement_complet ? "L'essentiel est ici. En entrant en ville, vous acceptez le règlement complet." : "En entrant en ville, vous l'acceptez."}</p>
 ${C.reglement_complet ? `<p><a class="btn rose" href="${e(C.reglement_complet)}" rel="noopener">Lire le règlement complet</a></p>` : ''}
 <div class="regles">${R.length > 1 ? `<aside>${R.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>` : ''}
 <div>${R.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.regles.map(y => `<article><h3>${e(y.nom)}</h3>${y.texte.map(t => `<p>${e(t)}</p>`).join('')}</article>`).join('')}</section>`).join('')}</div></div>
 </main>`)
+
+// illegal.txt : « # Chapitre », « - » règle, « -- » détail de la règle du dessus, « ! » phrase mise en avant.
+function illegal() {
+  const l = [{ nom: '', html: '' }]
+  let puce = 0
+  const fermer = n => { while (puce > n) { l.at(-1).html += '</li></ul>'; puce-- } }
+  for (const t of lire(ici('illegal.txt')).split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+    const n = t.startsWith('-- ') ? 2 : t.startsWith('- ') ? 1 : 0
+    if (!n) {
+      fermer(0)
+      if (t.startsWith('# ')) l.push({ nom: t.slice(2), html: '' })
+      else l.at(-1).html += t.startsWith('! ') ? `<p class="fort">${e(t.slice(2))}</p>` : `<p>${e(t)}</p>`
+      continue
+    }
+    fermer(n)
+    l.at(-1).html += puce === n ? `</li><li>${e(t.slice(n + 1))}` : `<ul><li>${e(t.slice(n + 1))}`
+    puce = n
+  }
+  fermer(0)
+  return l
+}
+const [INTRO, ...I] = illegal()
+page('/reglement/illegal/', "Règlement illégal, Vice Horizon RP", "Braquages, gangs, laboratoires, conflits : les règles de l'illégal sur Vice Horizon RP.", `<main>
+<section class="ombre"><img class="scene" src="${marque('img/illegal.jpg')}" alt=""><div class="large"><img src="${marque('img/logo-illegal.webp')}" alt="" width="440" height="302"><div><h1>Règlement illégal</h1><p>RP is RP.</p></div></div></section>
+<div class="large page">${ongletsRegles('/reglement/illegal/')}<div class="intro">${INTRO.html}</div>
+<div class="regles"><aside>${I.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
+<div>${I.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div></div>
+</main>`, true)
 
 // Les rayons de la boutique en jeu. À changer si elle vend autre chose.
 const RAYONS = [
