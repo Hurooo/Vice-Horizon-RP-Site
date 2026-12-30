@@ -1,0 +1,23 @@
+Dernière mise à jour : 30 décembre 2026
+# 1. Éditeur du site
+Le présent site internet est édité dans le cadre du projet communautaire indépendant Vice Horizon RP.
+- Nom du projet : Vice Horizon RP
+- Nature : Projet communautaire de jeu de rôle (Roleplay) sur FiveM.
+- Responsable de publication : Robquin Hugo
+- Adresse du site : https://vice-horizon-rp-site.vercel.app
+- Contact : vicehorizonroleplay@gmail.com
+Le projet est actuellement exploité par une équipe de personnes physiques et ne dispose pas, à ce jour, d'une structure juridique constituée.
+# 2. Hébergeur du site
+Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. https://vercel.com
+# 3. Propriété intellectuelle
+Les éléments graphiques, textes, logos, créations originales et contenus propres à Vice Horizon RP sont protégés par les dispositions applicables en matière de propriété intellectuelle.
+Toute reproduction ou utilisation non autorisée de ces éléments est interdite, sous réserve des droits détenus par leurs propriétaires respectifs.
+Les éléments appartenant à des tiers restent la propriété de leurs ayants droit.
+# 4. Responsabilité
+L'équipe Vice Horizon RP s'efforce de maintenir des informations exactes et à jour sur son site.
+Elle ne garantit toutefois pas l'absence d'erreurs, d'interruptions ou d'indisponibilités techniques.
+# 5. Protection des données
+Les informations relatives au traitement des données personnelles sont détaillées dans notre [Politique de confidentialité](/confidentialite/).
+# 6. Indépendance vis-à-vis de Rockstar Games
+Vice Horizon RP est un serveur communautaire indépendant. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games.
+Vice Horizon RP n'est pas affilié à Rockstar Games ou Take-Two Interactive.

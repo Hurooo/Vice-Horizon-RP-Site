@@ -3,15 +3,13 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto')
 const ici = f => path.join(__dirname, f), sortie = ici('sortie')
 const lire = f => { try { return fs.readFileSync(f, 'utf8') } catch { return '' } }
 const e = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
-const lignes = t => e(t).replace(/\r?\n/g, '<br>')
 
-// reglages.json. Un réglage Vercel du même nom, en majuscules, passe devant : DISCORD, CONNEXION, EDITEUR...
+// reglages.json. Un réglage Vercel du même nom, en majuscules, passe devant : DISCORD, CONNEXION...
 const C = JSON.parse(lire(ici('reglages.json')))
 for (const k in C) C[k] = String(process.env[k.toUpperCase()] ?? C[k]).trim()
 // Chez Vercel, l'adresse est celle du projet : vercel.app, puis le vrai domaine une fois ajouté.
 if (process.env.VERCEL_PROJECT_PRODUCTION_URL) C.site = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
 for (const k of ['site', 'discord', 'reglement_complet']) if (C[k] && !C[k].startsWith('https://')) throw new Error(`${k} : le lien doit commencer par https://`)
-const LEGAL = C.editeur && C.hebergeur
 const FILM = fs.existsSync(ici('img/bande-annonce.mp4'))
 const marque = f => `/${f}?${crypto.createHash('sha1').update(fs.readFileSync(ici(f))).digest('hex').slice(0, 8)}`
 
@@ -54,6 +52,7 @@ function toits() {
   return d
 }
 const MENU = [['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique'], ['/nouveautes/', 'Nouveautés']]
+const LEGAL = [['/mentions-legales/', 'Mentions légales'], ['/conditions/', "Conditions d'utilisation"], ['/confidentialite/', 'Confidentialité'], ['/cookies/', 'Cookies']]
 const lien = ([u, n], ici) => `<a href="${u}"${u === ici ? ' aria-current="page"' : ''}>${n}</a>`
 const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
 
@@ -77,7 +76,7 @@ function page(url, titre, texte, corps) {
 </div></header>
 ${corps}
 <footer><svg viewBox="0 0 1280 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a070b" d="${toits()}V110z"/></svg><div class="bas"><div class="large">
- ${MENU.slice(1).map(l => lien(l)).join('')}${discord('Discord', '')}${LEGAL ? lien(['/mentions-legales/', 'Mentions légales']) : ''}
+ ${MENU.slice(1).map(l => lien(l)).join('')}${discord('Discord', '')}${LEGAL.map(l => lien(l)).join('')}
  <p class="legal">Vice Horizon RP est un projet de joueurs, sans lien avec Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></div></footer>
 <script src="${marque('site.js')}"></script>
 </body></html>
@@ -160,14 +159,26 @@ page('/nouveautes/', 'Nouveautés, Vice Horizon RP', 'Ce qui a changé en ville,
 ${NOUVEAUTES.length ? notes(NOUVEAUTES) : '<p>Rien à afficher pour le moment. Les annonces sont sur le Discord.</p>'}
 </main>`)
 
-if (LEGAL) page('/mentions-legales/', 'Mentions légales, Vice Horizon RP', 'Éditeur, hébergeur et données personnelles.', `<main class="large page texte"><h1>Mentions légales</h1>
-<h2>Éditeur</h2><p>${lignes(C.editeur)}</p>${C.contact ? `<p>Contact : <a href="mailto:${e(C.contact)}">${e(C.contact)}</a></p>` : ''}
-<h2>Hébergeur</h2><p>${lignes(C.hebergeur)}</p>
-<h2>Paiements</h2><p>Les packs de coins sont payés sur le site de Tebex, avec ses propres conditions. Ce site ne reçoit aucune donnée de paiement.</p>
-<h2>Données personnelles</h2><p>Ce site n'a ni compte, ni formulaire, ni cookie, ni mesure d'audience. L'hébergeur garde un journal technique des visites, avec les adresses IP, pour la sécurité.</p>
-<h2>Marques</h2><p>Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé ni géré par Rockstar Games, Take-Two Interactive ou Cfx.re. Grand Theft Auto est une marque de Take-Two Interactive.</p>
-</main>`)
+// legal/*.txt : « # Titre », « - » pour une liste, [texte](/page/) pour un lien. Les adresses deviennent des liens toutes seules.
+const riche = t => e(t)
+  .replace(/\[([^\]]+)\]\((\/[a-z-]*\/)\)/g, '<a href="$2">$1</a>')
+  .replace(/https:\/\/[\w./-]*[\w/]/g, '<a href="$&" rel="noopener">$&</a>')
+  .replace(/[\w.]+@[\w.]+\w/g, '<a href="mailto:$&">$&</a>')
+function legal(url, titre, resume) {
+  let html = '', liste = false
+  for (const t of lire(ici(`legal${url.slice(0, -1)}.txt`)).split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+    const puce = t.startsWith('- ')
+    if (puce !== liste) { html += puce ? '<ul>' : '</ul>'; liste = puce }
+    html += puce ? `<li>${riche(t.slice(2))}</li>` : t.startsWith('# ') ? `<h2>${e(t.slice(2))}</h2>` : `<p>${riche(t)}</p>`
+  }
+  if (!html) throw new Error(`Texte absent : legal${url}`)
+  page(url, `${titre}, Vice Horizon RP`, resume, `<main class="large page texte"><h1>${titre}</h1>${html}${liste ? '</ul>' : ''}</main>`)
+}
+legal('/mentions-legales/', 'Mentions légales', 'Éditeur, hébergeur et responsabilités.')
+legal('/conditions/', "Conditions générales d'utilisation", "Les règles d'utilisation du site, du serveur et des espaces de Vice Horizon RP.")
+legal('/confidentialite/', 'Politique de confidentialité', 'Les données utilisées par Vice Horizon RP, et vos droits.')
+legal('/cookies/', 'Politique relative aux cookies', 'Les cookies sur le site de Vice Horizon RP.')
 
 page('/404.html', 'Page introuvable, Vice Horizon RP', "Cette page n'existe pas.", `<main class="large page"><h1>Page introuvable</h1><p class="gris">L'adresse a changé ou n'existe pas.</p><p><a class="btn rose" href="/">Revenir à l'accueil</a></p></main>`)
 
-console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles.length, 0)} règles, ${NOUVEAUTES.length} nouveautés, mentions légales ${LEGAL ? 'affichées' : 'cachées (editeur est vide)'}.`)
+console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles.length, 0)} règles, ${NOUVEAUTES.length} nouveautés.`)

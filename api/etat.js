@@ -16,7 +16,7 @@ async function lire(adresse) {
 }
 
 module.exports = async (req, res) => {
-  const adresse = (process.env.SERVEUR || '').trim()
+  const adresse = (process.env.SERVEUR || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '')
   const regle = /^[a-z0-9.-]+:\d{2,5}$/i.test(adresse)
   const s = regle ? await lire(adresse) : null
   res.setHeader('Cache-Control', 'no-store')

@@ -1,0 +1,51 @@
+# 1. Responsable du traitement
+Les traitements de données personnelles réalisés dans le cadre de Vice Horizon RP sont organisés par les responsables du projet.
+Contact : vicehorizonroleplay@gmail.com
+# 2. Données susceptibles d'être collectées
+Dans le cadre de l'utilisation des services, les données suivantes peuvent être collectées lorsqu'elles sont nécessaires :
+- Identifiant Discord.
+- Identifiant FiveM ou Rockstar.
+- Nom de personnage Roleplay.
+- Adresse électronique.
+- Adresse IP et données techniques de connexion.
+- Historique des connexions.
+- Historique des sanctions et signalements.
+- Messages adressés au support.
+- Données nécessaires à la sécurité du serveur.
+Aucune donnée ne doit être collectée sans finalité déterminée et légitime.
+# 3. Finalités des traitements
+Les données peuvent être utilisées pour :
+- Administrer les comptes et accès.
+- Assurer le fonctionnement du serveur.
+- Gérer la modération.
+- Prévenir les comportements frauduleux.
+- Traiter les demandes d'assistance.
+- Garantir la sécurité des infrastructures.
+- Respecter les obligations légales applicables.
+# 4. Durée de conservation
+Les données sont conservées uniquement pendant la durée nécessaire à leur finalité.
+Les durées précises de conservation seront définies dans un tableau interne de conservation des données.
+Les données devenues inutiles sont supprimées ou anonymisées.
+# 5. Destinataires des données
+L'accès aux données est limité aux personnes autorisées participant à l'administration et à la gestion de Vice Horizon RP.
+Certaines données peuvent également être traitées par les prestataires techniques nécessaires au fonctionnement du projet.
+# 6. Droits des utilisateurs
+Conformément au RGPD et à la loi Informatique et Libertés, les utilisateurs disposent, selon les conditions applicables, de droits :
+- D'accès.
+- De rectification.
+- D'effacement.
+- De limitation.
+- D'opposition.
+- De portabilité lorsque celle-ci est applicable.
+Les demandes peuvent être adressées à : vicehorizonroleplay@gmail.com
+Une vérification proportionnée de l'identité pourra être demandée lorsque cela est nécessaire.
+# 7. Utilisateurs mineurs
+Vice Horizon RP accueille un public potentiellement mineur.
+Les informations relatives aux données personnelles sont rédigées de manière accessible.
+Pour les traitements fondés sur le consentement dans le cadre des services de la société de l'information, les règles françaises spécifiques aux moins de 15 ans sont appliquées.
+# 8. Sécurité
+Des mesures techniques et organisationnelles adaptées sont mises en œuvre afin de protéger les données contre les accès non autorisés, les pertes, les modifications et les divulgations.
+# 9. Réclamation
+Toute personne estimant que ses droits ne sont pas respectés peut contacter la CNIL : https://www.cnil.fr/
+# 10. Modifications
+Cette politique peut être mise à jour en fonction des évolutions du projet et de ses traitements.
