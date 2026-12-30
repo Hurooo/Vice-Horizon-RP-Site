@@ -95,11 +95,6 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
   <div class="large">
    <div><h1>Vice Horizon RP</h1><p>Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.</p>
     <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
-   <div class="direct" id="direct" hidden>
-    <div class="vu"><span class="gris">En ville maintenant</span><br><b id="nb">0</b> <span id="mot">joueur</span>
-     <progress id="jauge" max="1" value="0" aria-label="Places prises"></progress>
-     <div class="fin"><span>Serveur ouvert</span><span id="heure"></span></div></div>
-    <p class="pas">Le serveur est fermé pour le moment.</p></div>
   </div>
  </section>
  <section class="ville large"><h2>Ce qu'on peut y vivre</h2><div class="plans">${PLANS.map(p => `

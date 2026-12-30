@@ -1,18 +1,5 @@
 {
 const $ = i => document.getElementById(i);
-const direct = $('direct');
-const voirEtat = async () => {
-    if (document.hidden) return;
-    try {
-        const s = await (await fetch('/api/etat')).json();
-        direct.hidden = !s.regle;
-        direct.classList.toggle('ferme', !s.ouvert);
-        $('nb').textContent = s.joueurs; $('mot').textContent = s.joueurs > 1 ? 'joueurs' : 'joueur';
-        $('jauge').max = Math.max(1, s.max); $('jauge').value = s.joueurs; $('heure').textContent = s.heure;
-    } catch { /* on garde ce qui est affiché */ }
-};
-if (direct) { voirEtat(); setInterval(voirEtat, 60000); }
-
 const packs = $('packs');
 const el = (nom, texte, classe) => { const x = document.createElement(nom); x.textContent = texte; if (classe) x.className = classe; return x; };
 if (packs) (async () => {

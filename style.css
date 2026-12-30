@@ -31,14 +31,6 @@ nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 .tete .large{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:end;justify-content:space-between;gap:32px;padding-bottom:36px}
 .tete p{font-size:18px;margin:12px 0 24px;max-width:34ch}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
-.direct{background:#101012f2;border:1px solid var(--ligne);border-radius:18px;padding:20px 24px;width:290px;flex:none}
-.direct b{font-size:44px;line-height:1;font-weight:700}
-.direct progress{display:block;width:100%;height:6px;margin:14px 0 12px;border:0;border-radius:9px;overflow:hidden;background:#322a35;appearance:none;-webkit-appearance:none}
-.direct progress::-webkit-progress-bar{background:#322a35}
-.direct progress::-webkit-progress-value{background:linear-gradient(90deg,var(--rose),var(--orange))}
-.direct progress::-moz-progress-bar{background:linear-gradient(90deg,var(--rose),var(--orange))}
-.direct .pas,.ferme .vu{display:none}.ferme .pas{display:block;margin:0;font-size:16px}
-.direct .fin{display:flex;justify-content:space-between;font-size:14px;color:var(--gris)}
 
 .ville{padding-block:88px 40px}
 .plans{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 20px;margin-top:36px}
@@ -124,7 +116,7 @@ footer .legal{grid-column:1/-1;font-size:13px;color:var(--gris);border-top:1px s
  .tete video{position:static;height:auto;aspect-ratio:4/3;object-position:50% 50%}
  .tete::after{height:auto;aspect-ratio:4/3;inset:0 0 auto;background:linear-gradient(#0e0b1000 70%,#0e0b10)}
  .tete .large{position:relative;margin-top:-34px;flex-direction:column;align-items:stretch;gap:26px;width:100%}
- .direct{width:100%}.actions .btn{flex:1 1 100%}
+ .actions .btn{flex:1 1 100%}
  .ville{padding-top:56px}.plans{grid-template-columns:minmax(0,1fr);gap:32px}.plans figure:nth-child(n){grid-column:1/-1}
  .entrer .large,.regles{grid-template-columns:minmax(0,1fr);gap:28px}
  .ombre .large{flex-direction:column;align-items:start;gap:24px;padding-block:40px 32px}.ombre .large img{width:200px}.regles>div{min-width:0}
