@@ -40,6 +40,4 @@ if (copier) copier.onclick = async () => {
     catch { getSelection().selectAllChildren($('cx')); copier.textContent = 'Sélectionné'; }
     setTimeout(() => copier.textContent = 'Copier', 1800);
 };
-const avion = document.querySelector('.tete video');
-if (avion && matchMedia('(prefers-reduced-motion:reduce)').matches) { avion.autoplay = false; avion.pause(); }
 }

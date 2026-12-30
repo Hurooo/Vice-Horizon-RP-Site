@@ -65,11 +65,11 @@ function page(url, titre, texte, corps) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e0b10">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
-<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/avion.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/fond.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
 <link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${marque('style.css')}">
-</head><body${url === '/' ? '' : ' class="dans"'}>
+</head><body>
 <header><div class="large">
  <a href="/" aria-label="Accueil"><img src="${marque('img/logo.png')}" alt="Vice Horizon" width="74" height="52"></a>
  <nav>${MENU.map(l => lien(l, url)).join('')}</nav>
@@ -102,9 +102,9 @@ const PLANS = [
 ]
 page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
  <section class="tete">
-  <video src="/img/avion.mp4" poster="/img/avion.jpg" autoplay muted playsinline aria-label="Un avion se pose au coucher du soleil"></video>
+  <img src="${marque('img/fond.jpg')}" alt="Vice Horizon : des habitants et des shérifs devant la ville, au coucher du soleil" width="1672" height="941">
   <div class="large">
-   <div><h1>Vice Horizon RP</h1><p>Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.</p>
+   <div><h1>Serveur FiveM français</h1><p>Roleplay sérieux, entrée par notre Discord.</p>
     <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
    <div class="direct" id="direct" hidden>
     <div class="vu"><span class="gris">En ville maintenant</span><br><b id="nb">0</b> <span id="mot">joueur</span>
@@ -123,8 +123,8 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
    <li><h3>Acceptez le <a href="/reglement/">règlement</a></h3>Dans le salon « devenir-citoyen ». Vous recevez le rôle Citoyen.</li>
    <li><h3>Connectez-vous</h3>${C.connexion ? `Dans FiveM, touche F8, puis collez cette ligne&nbsp;:<div class="adresse"><code id="cx">${e(C.connexion)}</code><button class="btn" id="copier">Copier</button></div>` : "Dans FiveM, avec l'adresse donnée sur le Discord."}</li>
   </ol></div></section>
- ${NOUVEAUTES.length ? `<section class="neuf large"><div><h2>Dernières nouveautés</h2><a href="/nouveautes/">Toutes les nouveautés</a></div>${notes(NOUVEAUTES.slice(0, 4))}</section>` : '<div class="vide"></div>'}
-</main>${FILM ? '<dialog id="film" aria-label="Bande-annonce"><video controls playsinline preload="none" src="/img/bande-annonce.mp4" poster="/img/avion.jpg"></video><button class="btn rose" id="fermer">Fermer</button></dialog>' : ''}`)
+ <div class="vide"></div>
+</main>${FILM ? '<dialog id="film" aria-label="Bande-annonce"><video controls playsinline preload="none" src="/img/bande-annonce.mp4"></video><button class="btn rose" id="fermer">Fermer</button></dialog>' : ''}`)
 
 const R = reglement()
 page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page"><h1>Règlement</h1><p class="gris">${C.reglement_complet ? "L'essentiel est ici. En entrant en ville, vous acceptez le règlement complet." : "En entrant en ville, vous l'acceptez."}</p>
