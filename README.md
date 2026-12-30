@@ -1,13 +1,12 @@
 # Vice Horizon RP, le site
 
-Accueil, règlement, boutique, nouveautés et mentions légales. HTML, CSS et JavaScript simples, sans bibliothèque. `construire.js` écrit les pages dans `sortie/`, `api/` lit le serveur de jeu et Tebex.
+Accueil, règlement, boutique et mentions légales. HTML, CSS et JavaScript simples, sans bibliothèque. `construire.js` écrit les pages dans `sortie/`, `api/` lit le serveur de jeu et Tebex.
 
 **Ce dépôt est public** : jamais de mot de passe, de clé secrète ni d'adresse du serveur dedans.
 
 ## Changer le site
 
 - **Règlement** : `reglement.txt`. `# Chapitre`, `## Règle`, puis le texte.
-- **Nouveautés** : `nouveautes.txt`, une ligne chacune, la plus récente en haut.
 - **Discord, règlement complet, connexion** : `reglages.json`. Une ligne vide cache ce qui va avec.
 - **Mentions légales, conditions, confidentialité, cookies** : le dossier `legal/`. `# Titre`, `- ` pour une liste.
 

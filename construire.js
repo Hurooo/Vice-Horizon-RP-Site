@@ -34,14 +34,6 @@ function reglement() {
   }
   return l
 }
-// nouveautes.txt : « 25/12/2026 | Titre | Détail facultatif ».
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
-const NOUVEAUTES = lire(ici('nouveautes.txt')).split(/\r?\n/).flatMap(l => {
-  const [le, titre, detail = ''] = l.split('|').map(x => x.trim()), d = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(le)
-  return d && titre && MOIS[d[2] - 1] ? [{ le: `${d[1] === '01' ? '1er' : +d[1]} ${MOIS[d[2] - 1]} ${d[3]}`, titre, detail }] : []
-}).slice(0, 40)
-const notes = l => `<ul class="notes">${l.map(n => `<li><time>${e(n.le)}</time><div><h3>${e(n.titre)}</h3>${n.detail ? `<p>${e(n.detail)}</p>` : ''}</div></li>`).join('')}</ul>`
-
 // Le cadre ----------------------------------------------------------------------------------
 
 // La ligne des toits, toujours la même.
@@ -51,7 +43,7 @@ function toits() {
   while (x < 1280) { const w = Math.round(16 + h() * 34); d += `V${Math.round(100 - h() * (24 + 56 * Math.sin(x / 1280 * Math.PI)))}h${w}`; x += w }
   return d
 }
-const MENU = [['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique'], ['/nouveautes/', 'Nouveautés']]
+const MENU = [['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique']]
 const LEGAL = [['/mentions-legales/', 'Mentions légales'], ['/conditions/', "Conditions d'utilisation"], ['/confidentialite/', 'Confidentialité'], ['/cookies/', 'Cookies']]
 const lien = ([u, n], ici) => `<a href="${u}"${u === ici ? ' aria-current="page"' : ''}>${n}</a>`
 const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
@@ -155,10 +147,6 @@ page('/boutique/', 'Boutique, Vice Horizon RP', 'Les packs de coins de Vice Hori
 <p>Un souci avec un achat ? Ouvrez un ticket sur ${discord('notre Discord', '') || 'notre Discord'}.</p></section>
 </main>`)
 
-page('/nouveautes/', 'Nouveautés, Vice Horizon RP', 'Ce qui a changé en ville, jour après jour.', `<main class="large page"><h1>Nouveautés</h1><p class="gris">Ce qui a changé en ville, jour après jour.</p>
-${NOUVEAUTES.length ? notes(NOUVEAUTES) : '<p>Rien à afficher pour le moment. Les annonces sont sur le Discord.</p>'}
-</main>`)
-
 // legal/*.txt : « # Titre », « - » pour une liste, [texte](/page/) pour un lien. Les adresses deviennent des liens toutes seules.
 const riche = t => e(t)
   .replace(/\[([^\]]+)\]\((\/[a-z-]*\/)\)/g, '<a href="$2">$1</a>')
@@ -181,4 +169,4 @@ legal('/cookies/', 'Politique relative aux cookies', 'Les cookies sur le site de
 
 page('/404.html', 'Page introuvable, Vice Horizon RP', "Cette page n'existe pas.", `<main class="large page"><h1>Page introuvable</h1><p class="gris">L'adresse a changé ou n'existe pas.</p><p><a class="btn rose" href="/">Revenir à l'accueil</a></p></main>`)
 
-console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles.length, 0)} règles, ${NOUVEAUTES.length} nouveautés.`)
+console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles.length, 0)} règles.`)
