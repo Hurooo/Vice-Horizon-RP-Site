@@ -100,12 +100,12 @@ fs.rmSync(sortie, { recursive: true, force: true })
 for (const f of ['img', 'police', 'style.css', 'site.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
-  ['police', 'Police et secours', 'LSPD, BCSO, SAMS et pompiers. Patrouilles, dispatch, interventions et enquêtes.'],
-  ['braquage', 'Illégal', 'Gangs, territoires et braquages à préparer en équipe.'],
-  ['lowrider', 'Custom', 'Un atelier tenu par des joueurs : peinture, moteur, suspensions.'],
-  ['course', 'Courses de rue', 'On se retrouve la nuit, on mise, et la police peut arriver.'],
-  ['cafe', 'Commerces', 'Restaurants, concession, salon de coiffure, tatoueur : chaque patron gère son affaire.'],
-  ['route', 'Hors de la ville', 'Pêche, chasse, camping et postes de contrôle sur les routes du désert.'],
+  ['police', 'Police et secours', 'LSPD, BCSO, SAMS et pompiers. Patrouilles, dispatch, interventions et enquêtes.', '#12397f'],
+  ['braquage', 'Illégal', 'Gangs, territoires et braquages à préparer en équipe.', '#7d1322'],
+  ['lowrider', 'Custom', 'Un atelier tenu par des joueurs : peinture, moteur, suspensions.', '#07626b'],
+  ['course', 'Courses de rue', 'On se retrouve la nuit, on mise, et la police peut arriver.', '#33186e'],
+  ['cafe', 'Commerces', 'Restaurants, concession, salon de coiffure, tatoueur : chaque patron gère son affaire.', '#b2480f'],
+  ['route', 'Hors de la ville', 'Pêche, chasse, camping et postes de contrôle sur les routes du désert.', '#8a2446'],
 ]
 page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
  <section class="tete">
@@ -116,9 +116,12 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
     <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
   </div>
  </section>
- <section class="ville large"><h2>Ce qu'on peut y vivre</h2><div class="plans">${PLANS.map(p => `
-  <figure><div class="vue"><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"></div><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
- </div></section>
+ <section class="ville" id="vivre" aria-label="Ce qu'on peut y vivre"><div class="large"><h2>Ce qu'on peut y vivre</h2></div>
+  <div class="plans">${PLANS.map(p => `
+   <figure data-fond="${p[3]}"><div class="vue"><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"></div><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
+  </div>
+  <div class="tourner" hidden><button type="button" data-pas="-1" aria-label="Scène précédente">←</button><button type="button" data-pas="1" aria-label="Scène suivante">→</button><span aria-hidden="true"></span></div>
+ </section>
  <section class="entrer large" id="entrer">
   <div class="affiche"><div class="photo"><img src="${marque('img/carrefour.webp')}" alt="Un carrefour de la ville, la nuit" width="768" height="1006" loading="lazy"></div>
    <h2>Entrer<br>en ville</h2>${discord('Ouvrir le Discord <span aria-hidden="true">→</span>', 'btn') || '<p><strong>Le lien du Discord arrive bientôt.</strong></p>'}</div>

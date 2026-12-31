@@ -32,6 +32,35 @@ const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fond = document.querySelector('.tete video');
 if (fond && calme) { fond.autoplay = false; fond.pause(); }
 
+// La vitrine : une scène à la fois. Flèches, clic sur la suivante, clavier ou doigt. Elle avance seule jusqu'au premier geste.
+const ville = $('vivre');
+if (ville) {
+    const scenes = [...ville.querySelectorAll('figure')], barre = ville.querySelector('.tourner');
+    let n = 0, visible = false, seule = !calme, depart = null;
+    const montrer = i => {
+        n = (i + scenes.length) % scenes.length;
+        scenes.forEach((x, k) => {
+            const d = (k - n + scenes.length) % scenes.length;
+            x.className = d === 0 ? 'la' : d === 1 ? 'apres' : d === scenes.length - 1 ? 'avant' : '';
+            x.querySelector('img').loading = 'eager';
+        });
+        ville.style.setProperty('--scene', scenes[n].dataset.fond);
+        barre.lastElementChild.textContent = `${n + 1} / ${scenes.length}`;
+    };
+    const geste = i => { seule = false; montrer(i); };
+    ville.classList.add('vitrine'); barre.hidden = false; montrer(0);
+    barre.onclick = e => e.target.dataset.pas && geste(n + +e.target.dataset.pas);
+    scenes.forEach((x, k) => x.querySelector('.vue').onclick = () => k !== n && geste(k));
+    ville.onkeydown = e => { const p = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (p) geste(n + p); };
+    ville.addEventListener('pointerdown', e => depart = e.pointerType === 'mouse' ? null : e.clientX);
+    ville.addEventListener('pointerup', e => { const d = depart === null ? 0 : e.clientX - depart; depart = null; if (Math.abs(d) > 45) geste(n + (d < 0 ? 1 : -1)); });
+    if (!calme) ville.addEventListener('pointermove', e => {
+        ville.style.setProperty('--x', (e.clientX / innerWidth - .5) * 2); ville.style.setProperty('--y', ((e.clientY - ville.getBoundingClientRect().top) / ville.offsetHeight - .5) * 2);
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(l => visible = l[0].isIntersecting, { threshold: .5 }).observe(ville);
+    setInterval(() => { if (seule && visible && !document.hidden && !ville.matches(':focus-within')) montrer(n + 1); }, 5000);
+}
+
 // Ce qui est plus bas que l'écran arrive en douceur quand on y descend. Sans JavaScript, tout est déjà visible.
 if (!calme && 'IntersectionObserver' in window) {
     const voir = new IntersectionObserver(l => l.filter(x => x.isIntersecting).forEach((x, i) => {
@@ -40,7 +69,7 @@ if (!calme && 'IntersectionObserver' in window) {
         x.target.classList.remove('attend');
         setTimeout(() => { x.target.classList.remove('vient'); x.target.style.transitionDelay = ''; }, 1300);
     }), { rootMargin: '0px 0px -8% 0px' });
-    const cibles = [...document.querySelectorAll('.ville h2, .plans figure, .affiche, .entrer li, .regles section, .bloc h2, .rayons li, .etapes li, footer .large > div')];
+    const cibles = [...document.querySelectorAll('.entrer li, .regles section, .bloc h2, .rayons li, .etapes li, footer .large > div')];
     for (const x of cibles.filter(x => x.getBoundingClientRect().top > innerHeight)) { x.classList.add('vient', 'attend'); voir.observe(x); }
 }
 
