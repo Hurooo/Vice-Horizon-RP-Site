@@ -138,7 +138,9 @@ footer .legal{grid-column:1/-1;font-size:13px;color:var(--gris);border-top:1px s
 .sombre{--fond:#050505;--carte:#121212;--ligne:#292929;--ink:#f4f4f4;--gris:#b0b0b0;--rose:#f4f4f4;--orange:#fff}
 /* Le règlement légal : bleu nuit. */
 .azur{--fond:#070b14;--carte:#101828;--ligne:#1f2b42;--ink:#f1f5fc;--gris:#a9b6cc;--rose:#4d8dff;--orange:#8fb8ff}
-.azur .ombre .large img{width:min(34vw,380px)}.azur .ombre .scene{object-position:50% 12%}.azur .ombre::after{background:linear-gradient(90deg,var(--fond) 20%,#070b1440 75%),linear-gradient(#0000 60%,var(--fond))}.azur .ombre h1{animation:none!important}
+:is(.vice,.azur,.cendre) .ombre .large img{width:min(34vw,380px)}:is(.vice,.azur,.cendre) .ombre::after{background:linear-gradient(90deg,var(--fond) 20%,#0000 80%),linear-gradient(#0000 60%,var(--fond))}:is(.vice,.azur,.cendre) .ombre h1{animation:none!important}.azur .ombre .scene{object-position:50% 12%}
+/* Morts RP et wipe : cendre et rouge sang. Le règlement général garde les couleurs du site. */
+.cendre{--fond:#0b0809;--carte:#1a1315;--ligne:#33262a;--ink:#f7f1f2;--gris:#b9acaf;--rose:#ff4557;--orange:#ff8d8d}.cendre .rose:hover{box-shadow:0 8px 28px #ff455766}.cendre footer .ville-nuit img{filter:grayscale(1)}.cendre .ombre .scene{filter:grayscale(1)}
 .sombre .rose{color:#050505}.sombre .rose:hover{background:#cfcfcf}
 .sombre footer .ville-nuit img{filter:grayscale(1)}
 .ombre{position:relative;overflow:hidden;border-bottom:1px solid var(--ligne)}
@@ -148,11 +150,11 @@ footer .legal{grid-column:1/-1;font-size:13px;color:var(--gris);border-top:1px s
 .ombre .large img{width:min(38vw,400px);height:auto;flex:none}.ombre p{color:var(--gris);font-size:20px;margin-top:10px}
 .intro p{max-width:68ch;color:var(--gris)}.intro p+p{margin-top:12px}
 .intro .fort{color:var(--ink);font-weight:600;font-size:20px;line-height:1.45;margin-top:28px}
-:is(.sombre,.azur) .regles aside{max-height:calc(100vh - 48px);overflow:auto;gap:0}:is(.sombre,.azur) .regles aside a{padding:7px 14px;font-size:15px}
-:is(.sombre,.azur) .regles ul{list-style:none;margin:0;padding:0;max-width:72ch}
-:is(.sombre,.azur) .regles li{padding:14px 0;border-top:1px solid var(--ligne);color:#d6d6d6}
-:is(.sombre,.azur) .regles li ul{margin-top:10px}:is(.sombre,.azur) .regles li li{border:0;padding:4px 0 4px 18px;border-left:2px solid #5a5a5a;color:var(--gris)}
-:is(.sombre,.azur) .regles h2{margin-bottom:14px}:is(.sombre,.azur) .regles section>p{color:#d6d6d6;max-width:72ch;margin-bottom:12px}
+:is(.sombre,.azur,.cendre) .regles aside{max-height:calc(100vh - 48px);overflow:auto;gap:0}:is(.sombre,.azur,.cendre) .regles aside a{padding:7px 14px;font-size:15px}
+:is(.sombre,.azur,.cendre) .regles ul{list-style:none;margin:0;padding:0;max-width:72ch}
+:is(.sombre,.azur,.cendre) .regles li{padding:14px 0;border-top:1px solid var(--ligne);color:#d6d6d6}
+:is(.sombre,.azur,.cendre) .regles li ul{margin-top:10px}:is(.sombre,.azur,.cendre) .regles li li{border:0;padding:4px 0 4px 18px;border-left:2px solid #5a5a5a;color:var(--gris)}
+:is(.sombre,.azur,.cendre) .regles h2{margin-bottom:14px}:is(.sombre,.azur,.cendre) .regles section>p{color:#d6d6d6;max-width:72ch;margin-bottom:12px}
 .vide{height:80px}.entrer h3 a{color:inherit}
 #film{border:0;padding:16px;background:none;max-width:1000px;width:100%;text-align:center}
 #film::backdrop{background:#000d}#film video{width:100%;border-radius:12px;margin-bottom:16px}
@@ -195,7 +197,7 @@ nav a,.onglets a,.regles aside a,footer a{transition:background .2s,color .2s}
  .vitrine{--h:680px}.vitrine .vue{left:0;right:0;top:112px;width:100%;height:290px;clip-path:polygon(0 9%,100% 0,100% 91%,0 100%)}.vitrine .apres .vue{transform:translate(-16px,238px) scale(.3)}.vitrine .avant .vue{transform:translate(-90vw,-60px) scale(.6)}.vitrine figcaption{left:16px;right:16px;width:auto;bottom:auto;top:384px}.vitrine figcaption p{font-size:16px;margin-top:12px}.vitrine h3{font-size:clamp(38px,12vw,64px)}.tourner{bottom:36px}
  .regles{grid-template-columns:minmax(0,1fr);gap:28px}
  .marina{height:min(88svh,190vw);min-height:0}.entrer ol{grid-template-columns:minmax(0,1fr);gap:24px}
- .ombre .scene{object-position:90% 30%}.ombre .large{flex-direction:column;align-items:start;gap:24px;padding-block:40px 32px}.ombre .large img,.azur .ombre .large img{width:200px}.regles>div{min-width:0}
+ .ombre .scene{object-position:90% 30%}.ombre .large{flex-direction:column;align-items:start;gap:24px;padding-block:40px 32px}.ombre .large img,:is(.vice,.azur,.cendre) .ombre .large img{width:200px}.regles>div{min-width:0}
  footer .large{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}footer .marque,footer .venir{grid-column:1/-1}footer .large>div>a:not(.btn){padding:8px 0}
  .rayons,.etapes{grid-template-columns:minmax(0,1fr)}.bloc{margin-top:48px}
  .regles aside{display:flex;overflow-x:auto;position:static}.regles aside a{flex:none}

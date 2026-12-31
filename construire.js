@@ -62,10 +62,10 @@ const lien = ([u, n], ici) => `<a href="${u}"${u === ici || (u !== '/' && ici?.s
 const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
 
 // Les entrées animées, chargées avant l'affichage de la page.
-const OUVERTURES = { '/': 'ouverture.js', '/reglement/illegal/': 'torche.js', '/reglement/legal/': 'torche.js' }
-const FONDS = { sombre: '#050505', azur: '#070b14' }
+const OUVERTURES = { '/': 'ouverture.js', '/reglement/': 'torche.js', '/reglement/legal/': 'torche.js', '/reglement/illegal/': 'torche.js', '/reglement/morts/': 'torche.js' }
+const FONDS = { sombre: '#050505', azur: '#070b14', cendre: '#0b0809' }
 
-// allure : « sombre » pour l'illégal, « azur » pour le légal, rien pour le reste.
+// allure : la scène et les couleurs d'un règlement. « vice » général, « azur » légal, « sombre » illégal, « cendre » morts. Rien pour le reste.
 function page(url, titre, texte, corps, allure) {
   const sombre = allure === 'sombre'
   const html = `<!DOCTYPE html>
@@ -93,7 +93,7 @@ ${corps}
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : allure ? `<script src="${marque(sombre ? 'illegal.js' : 'legal.js')}"></script>` : ''}
+<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : allure ? `<script src="${marque(sombre ? 'illegal.js' : 'regles.js')}"></script>` : ''}
 </body></html>
 `
   const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
@@ -104,7 +104,7 @@ ${corps}
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js', 'torche.js', 'illegal.js', 'legal.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js', 'torche.js', 'illegal.js', 'regles.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
   ['mapping', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],
@@ -142,10 +142,6 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
 // Les deux règlements, l'un à côté de l'autre.
 const ongletsRegles = u => `<div class="onglets">${[['/reglement/', 'Général'], ['/reglement/legal/', 'Légal'], ['/reglement/illegal/', 'Illégal'], ['/reglement/morts/', 'Morts RP et wipe']].map(([l, n]) => `<a href="${l}"${l === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`
 const [DEBUT, ...R] = reglement()
-page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement complet de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page general">${ongletsRegles('/reglement/')}<h1>Règlement</h1><div class="intro">${DEBUT.html}</div>
-<div class="regles"><aside>${R.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
-<div>${R.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div>
-</main>`)
 
 // legal.txt, illegal.txt et morts.txt : « # Chapitre », « - » règle, « -- » détail de la règle du dessus, « ! » phrase mise en avant.
 // Un article cité (« article 4.4 ») mène au règlement général.
@@ -172,15 +168,15 @@ function regles(fichier) {
 const corpsRegles = ([debut, ...l]) => `<div class="intro">${debut.html}</div>
 <div class="regles"><aside>${l.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
 <div>${l.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div>`
-// Une page avec sa scène animée en haut : illegal.js ou legal.js.
-const pageScene = (url, fichier, titre, phrase, texte, allure, image, logo, plan) => page(url, `${titre}, Vice Horizon RP`, texte, `<main>
-<section class="ombre"><img class="scene" src="${marque(image)}" alt=""><canvas id="nuit" aria-hidden="true"${plan ? ` data-plan="${marque(plan)}"` : ''}></canvas><div class="large"><img src="${marque(logo)}" alt="" width="${allure === 'azur' ? 1100 : 440}" height="${allure === 'azur' ? 831 : 302}"><div><h1>${titre}</h1><p>${phrase}</p></div></div></section>
-<div class="large page">${ongletsRegles(url)}${corpsRegles(regles(fichier))}</div>
+// Une page avec sa scène animée en haut : illegal.js, ou regles.js pour les trois autres.
+const pageScene = (url, chapitres, titre, phrase, texte, allure, image, logo = 'img/logo-grand.webp', plan = '') => page(url, `${titre}, Vice Horizon RP`, texte, `<main>
+<section class="ombre"><img class="scene" src="${marque(image)}" alt=""><canvas id="nuit" aria-hidden="true"${plan ? ` data-plan="${marque(plan)}"` : ''}></canvas><div class="large"><img src="${marque(logo)}" alt="" width="${allure === 'sombre' ? 440 : 1100}" height="${allure === 'sombre' ? 302 : 831}"><div><h1>${titre}</h1><p>${phrase}</p></div></div></section>
+<div class="large page${allure === 'vice' ? ' general' : ''}">${ongletsRegles(url)}${corpsRegles(chapitres)}</div>
 </main>`, allure)
-pageScene('/reglement/legal/', 'legal.txt', 'Règlement légal', 'Au service de la ville.', 'Entreprises, police, secours, véhicules : les règles du légal sur Vice Horizon RP.', 'azur', 'img/police.jpg', 'img/logo-grand.webp', 'img/police-plan.webp')
-pageScene('/reglement/illegal/', 'illegal.txt', 'Règlement illégal', 'RP is RP.', "Braquages, gangs, laboratoires, conflits : les règles de l'illégal sur Vice Horizon RP.", 'sombre', 'img/illegal.jpg', 'img/logo-illegal.webp')
-page('/reglement/morts/', 'Morts RP et wipe, Vice Horizon RP', 'Quand un personnage meurt pour de bon, et comment repartir de zéro sur Vice Horizon RP.', `<main class="large page general">${ongletsRegles('/reglement/morts/')}<h1>Morts RP et wipe</h1>${corpsRegles(regles('morts.txt'))}
-</main>`)
+pageScene('/reglement/', [DEBUT, ...R], 'Règlement général', 'Votre vie en ville commence ici.', "Le règlement complet de Vice Horizon RP. En entrant en ville, vous l'acceptez.", 'vice', 'img/route.jpg', undefined, 'img/route-plan.webp')
+pageScene('/reglement/legal/', regles('legal.txt'), 'Règlement légal', 'Au service de la ville.', 'Entreprises, police, secours, véhicules : les règles du légal sur Vice Horizon RP.', 'azur', 'img/police.jpg', undefined, 'img/police-plan.webp')
+pageScene('/reglement/illegal/', regles('illegal.txt'), 'Règlement illégal', 'RP is RP.', "Braquages, gangs, laboratoires, conflits : les règles de l'illégal sur Vice Horizon RP.", 'sombre', 'img/illegal.jpg', 'img/logo-illegal.webp')
+pageScene('/reglement/morts/', regles('morts.txt'), 'Morts RP et wipe', 'Toute histoire a une fin.', 'Quand un personnage meurt pour de bon, et comment repartir de zéro sur Vice Horizon RP.', 'cendre', 'img/mapping.webp')
 
 // Les rayons de la boutique en jeu. À changer si elle vend autre chose.
 const RAYONS = [
