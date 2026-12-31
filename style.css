@@ -64,7 +64,7 @@ nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 /* La même vitrine, en néon (scenes.js) : la photo est dans la toile, il ne reste que le texte, les flèches et la suivante. */
 #scenes{display:none}
 .vitrine.neons{--h:clamp(600px,100vh,1200px);background:#0e0b10}.neons #scenes{display:block;position:absolute;inset:0;width:100%;height:100%}
-.neons::before{display:none}.neons h2{opacity:0}
+.neons figcaption{text-shadow:0 1px 14px #0e0b10,0 0 5px #0e0b10}.neons::before{display:none}.neons h2{opacity:0}
 .neons .la .vue{opacity:0;transition:none}.neons .avant .vue{opacity:0;transition:none}
 .neons .vue{clip-path:inset(0 round 48px)}
 .neons h3{font-size:clamp(28px,2.7vw,42px);letter-spacing:-.02em;line-height:1.1}.neons figcaption{bottom:calc(7% + 80px)}.neons figcaption p{margin-top:10px;font-size:18px;max-width:42ch;color:#dcd6de}
