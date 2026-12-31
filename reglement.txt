@@ -123,31 +123,8 @@ Un membre du staff en service agit hors personnage. Il ne se sert jamais de ses 
 - On ne règle pas ses comptes en public ni en message privé à un membre du staff.
 - Une sanction peut être décidée après coup, sur plainte, même si vous n'êtes plus connecté. Un bannissement prend alors effet à votre prochaine connexion. Vous en êtes informé par ticket sur le Discord.
 - Une sanction se conteste une fois, par ticket, calmement. Le membre du staff qui a sanctionné ne traite pas la contestation.
-## 7.3 Barème indicatif
-Le staff adapte la sanction au contexte et aux antécédents. Les durées du barème sont des bannissements temporaires. Les avertissements s'additionnent et restent inscrits à votre dossier : au troisième, un administrateur prononce un bannissement de 1 jour ; au cinquième, un bannissement de 7 jours.
-| Infraction | Première fois | Récidive
-| Hors-jeu en scène, mélange RP / HRP | Avertissement | 1 jour
-| Oubli après coma non respecté (NLR) | Avertissement | 1 jour
-| Inactivité prolongée (AFK) | Expulsion | Avertissement
-| NoFear, PowerGaming | Avertissement ou 1 jour | 3 à 7 jours
-| Refus de scène, ForceRP | Avertissement | 1 à 3 jours
-| MetaGaming | 1 à 3 jours | 7 jours
-| Conduite meurtrière (VDM) | 1 jour | 3 jours
-| Freekill (RDM) | 3 jours | 7 jours à définitif
-| Déconnexion en scène | 3 jours | 7 jours
-| Crime en zone protégée | 3 jours | 7 jours
-| Braquage, enlèvement ou guerre hors des règles | 1 à 3 jours | 7 jours
-| Uniforme ou véhicule de service sans accord | 1 à 3 jours | 7 jours
-| Scène interdite (voir le règlement illégal) | 3 jours | Définitif
-| Stream hack | 7 jours | Définitif
-| Insultes, harcèlement, discrimination | 7 jours | Définitif
-| Exploitation de bug, duplication | 7 jours et remise à zéro | Définitif
-| Triche, macro, menu de triche, logiciel tiers | Définitif | —
-| Multicompte, contournement de sanction | Définitif | —
-| Transaction en argent réel | Définitif | —
-| Usurpation d'un membre du staff | Définitif | —
-| Autre manquement au règlement | Avertissement ou 1 jour | Selon gravité
-Un bannissement définitif s'accompagne du retrait du rôle Citoyen : le compte Discord concerné ne peut plus entrer sur le serveur, quel que soit le compte Rockstar utilisé.
+## 7.3 Sanctions
+Toute action contraire au règlement est sanctionnée, d'un simple avertissement jusqu'au bannissement définitif. Le staff se réserve le droit d'étudier chaque situation.
 # Discord, streams et vidéos
 ## 8.1 Le Discord
 Le Discord suit les mêmes règles de respect que le jeu. Pas de publicité pour un autre serveur, pas de contenu choquant, pas de spam, pas de mention abusive du staff.
