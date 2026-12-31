@@ -57,15 +57,12 @@ nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 .tourner button{width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:600 22px Poppins,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .tourner button:hover{background:#fff;color:#0e0b10}.tourner span{margin-left:10px;font-variant-numeric:tabular-nums}
 
-.entrer{padding-top:88px}
-.affiche{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:#b3125f;color:#fff;min-height:clamp(420px,42vw,540px);padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;align-items:start}
-.affiche h2{font-size:clamp(56px,10.5vw,148px);line-height:.88;letter-spacing:-.05em}
-.affiche .btn{background:#0e0b10;color:#fff;min-height:60px;padding-inline:30px;font-size:18px;gap:14px}.affiche .btn:hover{background:#000}
-.affiche .btn span{transition:transform .2s}.affiche .btn:hover span{transform:translateX(6px)}
-/* La photo, coupée en biais, et sa bande hachurée. */
-.photo{position:absolute;z-index:-1;inset:0 0 0 auto;width:47%;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#0e0b10 25%,#ff5aa9 25% 50%,#0e0b10 50% 75%,#ff5aa9 75%) 0 0/34px 34px}
-.photo img{width:calc(100% + 2px);max-width:none;height:calc(100% + 2px);object-fit:cover;clip-path:polygon(calc(34% + 34px) 0,100% 0,100% 100%,34px 100%)}
-.entrer ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px;counter-reset:pas}
+.marina{position:relative;height:min(100vh,56vw);min-height:560px;overflow:hidden;background:var(--fond)}
+.marina img,.marina canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.marina canvas{opacity:0;transition:opacity .6s}.marina canvas.pret{opacity:1}
+.marina .btn{position:absolute;z-index:2;left:50%;bottom:9%;translate:-50% 0;min-height:60px;padding-inline:32px;font-size:18px;gap:14px;white-space:nowrap}
+.marina .btn span{transition:transform .2s}.marina .btn:hover span{transform:translateX(6px)}
+.entrer ol{list-style:none;margin-block:8px 56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:pas}
 .entrer li{counter-increment:pas}.entrer li h3::before{content:counter(pas) ". ";color:var(--rose)}
 .entrer li p{color:var(--gris);margin-top:6px;max-width:36ch}
 .adresse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
@@ -151,21 +148,11 @@ nav a,.onglets a,.regles aside a,footer a{transition:background .2s,color .2s}
  @view-transition{navigation:auto}
  html{scroll-behavior:smooth}
  @keyframes monte{from{opacity:0;transform:translateY(28px)}}
- @keyframes gauche{from{transform:translateX(-26vw)}}
- @keyframes droite{from{transform:translateX(46vw)}}
  .vitrine .la h3{animation:monte .7s .35s cubic-bezier(.2,.7,.2,1) both}.vitrine .la p{animation:monte .7s .47s cubic-bezier(.2,.7,.2,1) both}
- @keyframes raies{to{background-position:34px 0}}
  @keyframes approche{from{transform:scale(1.12)}}
  .tete h1,.tete p,.tete .actions,.ombre .large>*{animation:monte .8s cubic-bezier(.2,.7,.2,1) both}
  .tete p,.ombre .large>div{animation-delay:.12s}.tete .actions{animation-delay:.24s}
  .ombre .scene{animation:approche 9s ease-out both}
- .photo{animation:raies 1.6s linear infinite}
- /* Le titre et la photo viennent l'un vers l'autre quand on descend. */
- @supports(animation-timeline:view()){
-  .affiche{view-timeline:--affiche}
-  .affiche h2{animation:gauche linear both;animation-timeline:--affiche;animation-range:entry 0% entry 95%}
-  .photo{animation:raies 1.6s linear infinite,droite linear both;animation-timeline:auto,--affiche;animation-range:normal,entry 0% entry 95%}
- }
  .btn:hover{transform:translateY(-2px)}.rose:hover{box-shadow:0 8px 28px #ff2e9366}.sombre .rose:hover{box-shadow:0 8px 28px #ffffff33}
  .packs article,.rayons svg,header img{transition:transform .25s,border-color .25s}
  .packs article:hover{transform:translateY(-4px);border-color:var(--rose)}.rayons li:hover svg{transform:scale(1.18) rotate(-6deg)}header a:hover img{transform:scale(1.07)}
@@ -182,7 +169,7 @@ nav a,.onglets a,.regles aside a,footer a{transition:background .2s,color .2s}
  
  .vitrine{--h:680px}.vitrine .vue{left:0;right:0;top:112px;width:100%;height:290px;clip-path:polygon(0 9%,100% 0,100% 91%,0 100%)}.vitrine .apres .vue{transform:translate(-16px,238px) scale(.3)}.vitrine .avant .vue{transform:translate(-90vw,-60px) scale(.6)}.vitrine figcaption{left:16px;right:16px;width:auto;bottom:auto;top:384px}.vitrine figcaption p{font-size:16px;margin-top:12px}.vitrine h3{font-size:clamp(38px,12vw,64px)}.tourner{bottom:36px}
  .regles{grid-template-columns:minmax(0,1fr);gap:28px}
- .affiche{min-height:500px;justify-content:flex-start;gap:24px;border-radius:22px}.photo{inset:auto 0 0;width:100%;height:52%;clip-path:polygon(0 26%,100% 0,100% 100%,0 100%)}.photo img{object-position:50% 60%;clip-path:polygon(0 calc(26% + 20px),100% 20px,100% 100%,0 100%)}.entrer ol{grid-template-columns:minmax(0,1fr);gap:24px}
+ .marina{height:min(88svh,190vw);min-height:0}.entrer ol{grid-template-columns:minmax(0,1fr);gap:24px}
  .ombre .large{flex-direction:column;align-items:start;gap:24px;padding-block:40px 32px}.ombre .large img{width:200px}.regles>div{min-width:0}
  footer .large{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}footer .marque,footer .venir{grid-column:1/-1}footer .large>div>a:not(.btn){padding:8px 0}
  .rayons,.etapes{grid-template-columns:minmax(0,1fr)}.bloc{margin-top:48px}

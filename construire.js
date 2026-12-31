@@ -80,13 +80,13 @@ function page(url, titre, texte, corps, sombre) {
  ${discord('Discord', 'btn rose')}
 </div></header>
 ${corps}
-<footer><div class="ville-nuit"><img src="${marque('img/marina.webp')}" alt="" width="2000" height="980" loading="lazy"></div><div class="large">
+<footer>${url === '/' ? '' : `<div class="ville-nuit"><img src="${marque('img/marina.webp')}" alt="" width="2000" height="980" loading="lazy"></div>`}<div class="large">
  <div class="marque"><a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="137" height="96" loading="lazy"></a><p>Serveur FiveM français, roleplay sérieux.</p></div>
  <div><h2>Le serveur</h2>${[MENU[0], MENU[1], ['/reglement/illegal/', 'Règlement illégal'], MENU[2]].map(l => lien(l)).join('')}</div>
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>${url === '/' ? `<script src="${marque('tete.js')}"></script>` : ''}
+<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : ''}
 </body></html>
 `
   const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
@@ -97,7 +97,7 @@ ${corps}
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
   ['course', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],
@@ -120,10 +120,11 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
   </div>
   <div class="tourner" hidden><button type="button" data-pas="-1" aria-label="Scène précédente">←</button><button type="button" data-pas="1" aria-label="Scène suivante">→</button><span aria-hidden="true"></span></div>
  </section>
- <section class="entrer large" id="entrer">
-  <div class="affiche"><div class="photo"><img src="${marque('img/carrefour.webp')}" alt="Un carrefour de la ville, la nuit" width="768" height="1006" loading="lazy"></div>
-   <h2>Entrer<br>en ville</h2>${discord('Ouvrir le Discord <span aria-hidden="true">→</span>', 'btn') || '<p><strong>Le lien du Discord arrive bientôt.</strong></p>'}</div>
-  <ol>
+ <section class="entrer" id="entrer">
+  <div class="marina"><picture><source media="(max-aspect-ratio:3/2)" srcset="${marque('img/entree-haute.jpg')}"><img src="${marque('img/entree.jpg')}" alt="La marina de nuit, avec « Entrer en ville » en néon dans le ciel" width="1920" height="1000" loading="lazy"></picture>
+   <canvas id="entree" aria-hidden="true" data-marina="${marque('img/marina-nette.webp')}" data-plans="${marque('img/marina-plans.webp')}"></canvas>
+   <h2 class="lu">Entrer en ville</h2>${discord('Ouvrir le Discord <span aria-hidden="true">→</span>', 'btn rose') || '<p><strong>Le lien du Discord arrive bientôt.</strong></p>'}</div>
+  <ol class="large">
    <li><h3>Rejoignez le Discord</h3><p>C'est là que sont le staff, les annonces et les tickets. Il vous faut GTA V sur PC et FiveM.</p></li>
    <li><h3>Acceptez le <a href="/reglement/">règlement</a></h3><p>Dans le salon « devenir-citoyen ». Vous recevez le rôle Citoyen.</p></li>
    <li><h3>Connectez-vous</h3>${C.connexion ? `<p>Dans FiveM, touche F8, puis collez cette ligne&nbsp;:</p><div class="adresse"><code id="cx">${e(C.connexion)}</code><button class="btn" id="copier">Copier</button></div>` : "<p>Dans FiveM, avec l'adresse donnée sur le Discord.</p>"}</li>
