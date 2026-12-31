@@ -12,7 +12,7 @@ Accueil, règlement, boutique et mentions légales. HTML, CSS et JavaScript simp
 - **Discord, connexion** : `reglages.json`. Une ligne vide cache ce qui va avec.
 - **Mentions légales, conditions, confidentialité, cookies** : le dossier `legal/`. `# Titre`, `- ` pour une liste.
 
-- **Cinématique d'ouverture** : `ouverture.js` pour l'accueil, `torche.js` pour le règlement illégal, une fois par visite. La scène animée de cette page est dans `illegal.js`. Elle se passe d'un clic et ne se joue pas si le visiteur a demandé moins d'animations.
+- **Cinématique d'ouverture** : `ouverture.js` pour l'accueil, `torche.js` pour les règlements illégal et légal, une fois par visite. Les scènes animées de ces pages sont dans `illegal.js` et `legal.js`. Elle se passe d'un clic et ne se joue pas si le visiteur a demandé moins d'animations.
 
 Chaque push sur `main` publie le site.
 

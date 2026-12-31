@@ -62,23 +62,26 @@ const lien = ([u, n], ici) => `<a href="${u}"${u === ici || (u !== '/' && ici?.s
 const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
 
 // Les entrées animées, chargées avant l'affichage de la page.
-const OUVERTURES = { '/': 'ouverture.js', '/reglement/illegal/': 'torche.js' }
+const OUVERTURES = { '/': 'ouverture.js', '/reglement/illegal/': 'torche.js', '/reglement/legal/': 'torche.js' }
+const FONDS = { sombre: '#050505', azur: '#070b14' }
 
-function page(url, titre, texte, corps, sombre) {
+// allure : « sombre » pour l'illégal, « azur » pour le légal, rien pour le reste.
+function page(url, titre, texte, corps, allure) {
+  const sombre = allure === 'sombre'
   const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>${e(titre)}</title>
 <meta name="description" content="${e(texte)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="${sombre ? '#050505' : '#0e0b10'}">
+<meta name="theme-color" content="${FONDS[allure] || '#0e0b10'}">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
 <meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/neon.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
 <link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${marque('style.css')}">${OUVERTURES[url] ? `
 <script src="${marque(OUVERTURES[url])}"></script>` : ''}
-</head><body${sombre ? ' class="sombre"' : ''}>
-${url === '/' ? `<canvas id="ouverture" aria-hidden="true" data-logo="${marque('img/logo-grand.webp')}"></canvas>` : ''}${url === '/reglement/illegal/' ? '<canvas id="torche" aria-hidden="true"></canvas>' : ''}<header><div class="large">
+</head><body${allure ? ` class="${allure}"` : ''}>
+${url === '/' ? `<canvas id="ouverture" aria-hidden="true" data-logo="${marque('img/logo-grand.webp')}"></canvas>` : ''}${allure ? '<canvas id="torche" aria-hidden="true"></canvas>' : ''}<header><div class="large">
  <a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="74" height="52"></a>
  <nav>${MENU.map(l => lien(l, url)).join('')}</nav>
  ${discord('Discord', 'btn rose')}
@@ -90,7 +93,7 @@ ${corps}
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : url === '/reglement/illegal/' ? `<script src="${marque('illegal.js')}"></script>` : ''}
+<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : allure ? `<script src="${marque(sombre ? 'illegal.js' : 'legal.js')}"></script>` : ''}
 </body></html>
 `
   const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
@@ -101,7 +104,7 @@ ${corps}
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js', 'torche.js', 'illegal.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js', 'torche.js', 'illegal.js', 'legal.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
   ['mapping', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],
@@ -166,23 +169,18 @@ function regles(fichier) {
   fermer(0)
   return l
 }
-const pageRegles = (url, fichier, titre, texte) => {
-  const [debut, ...l] = regles(fichier)
-  page(url, `${titre}, Vice Horizon RP`, texte, `<main class="large page general">${ongletsRegles(url)}<h1>${titre}</h1><div class="intro">${debut.html}</div>
+const corpsRegles = ([debut, ...l]) => `<div class="intro">${debut.html}</div>
 <div class="regles"><aside>${l.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
-<div>${l.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div>
+<div>${l.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div>`
+// Une page avec sa scène animée en haut : illegal.js ou legal.js.
+const pageScene = (url, fichier, titre, phrase, texte, allure, image, logo, plan) => page(url, `${titre}, Vice Horizon RP`, texte, `<main>
+<section class="ombre"><img class="scene" src="${marque(image)}" alt=""><canvas id="nuit" aria-hidden="true"${plan ? ` data-plan="${marque(plan)}"` : ''}></canvas><div class="large"><img src="${marque(logo)}" alt="" width="${allure === 'azur' ? 1100 : 440}" height="${allure === 'azur' ? 831 : 302}"><div><h1>${titre}</h1><p>${phrase}</p></div></div></section>
+<div class="large page">${ongletsRegles(url)}${corpsRegles(regles(fichier))}</div>
+</main>`, allure)
+pageScene('/reglement/legal/', 'legal.txt', 'Règlement légal', 'Au service de la ville.', 'Entreprises, police, secours, véhicules : les règles du légal sur Vice Horizon RP.', 'azur', 'img/police.jpg', 'img/logo-grand.webp', 'img/police-plan.webp')
+pageScene('/reglement/illegal/', 'illegal.txt', 'Règlement illégal', 'RP is RP.', "Braquages, gangs, laboratoires, conflits : les règles de l'illégal sur Vice Horizon RP.", 'sombre', 'img/illegal.jpg', 'img/logo-illegal.webp')
+page('/reglement/morts/', 'Morts RP et wipe, Vice Horizon RP', 'Quand un personnage meurt pour de bon, et comment repartir de zéro sur Vice Horizon RP.', `<main class="large page general">${ongletsRegles('/reglement/morts/')}<h1>Morts RP et wipe</h1>${corpsRegles(regles('morts.txt'))}
 </main>`)
-}
-pageRegles('/reglement/legal/', 'legal.txt', 'Règlement légal', 'Entreprises, police, secours, véhicules : les règles du légal sur Vice Horizon RP.')
-pageRegles('/reglement/morts/', 'morts.txt', 'Morts RP et wipe', 'Quand un personnage meurt pour de bon, et comment repartir de zéro sur Vice Horizon RP.')
-
-const [INTRO, ...I] = regles('illegal.txt')
-page('/reglement/illegal/', "Règlement illégal, Vice Horizon RP", "Braquages, gangs, laboratoires, conflits : les règles de l'illégal sur Vice Horizon RP.", `<main>
-<section class="ombre"><img class="scene" src="${marque('img/illegal.jpg')}" alt=""><canvas id="nuit" aria-hidden="true"></canvas><div class="large"><img src="${marque('img/logo-illegal.webp')}" alt="" width="440" height="302"><div><h1>Règlement illégal</h1><p>RP is RP.</p></div></div></section>
-<div class="large page">${ongletsRegles('/reglement/illegal/')}<div class="intro">${INTRO.html}</div>
-<div class="regles"><aside>${I.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
-<div>${I.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div></div>
-</main>`, true)
 
 // Les rayons de la boutique en jeu. À changer si elle vend autre chose.
 const RAYONS = [
