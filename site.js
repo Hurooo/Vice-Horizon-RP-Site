@@ -40,7 +40,7 @@ if (!calme && 'IntersectionObserver' in window) {
         x.target.classList.remove('attend');
         setTimeout(() => { x.target.classList.remove('vient'); x.target.style.transitionDelay = ''; }, 1300);
     }), { rootMargin: '0px 0px -8% 0px' });
-    const cibles = [...document.querySelectorAll('.ville h2, .plans figure, .entrer .large > div, .entrer li, .regles section, .bloc h2, .rayons li, .etapes li, footer .large > div')];
+    const cibles = [...document.querySelectorAll('.ville h2, .plans figure, .carton, .entrer li, .regles section, .bloc h2, .rayons li, .etapes li, footer .large > div')];
     for (const x of cibles.filter(x => x.getBoundingClientRect().top > innerHeight)) { x.classList.add('vient', 'attend'); voir.observe(x); }
 }
 

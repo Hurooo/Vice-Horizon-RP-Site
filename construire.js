@@ -119,13 +119,13 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
  <section class="ville large"><h2>Ce qu'on peut y vivre</h2><div class="plans">${PLANS.map(p => `
   <figure><div class="vue"><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"></div><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
  </div></section>
- <section class="entrer" id="entrer"><div class="large">
+ <section class="entrer" id="entrer"><div class="large"><div class="carton"><i class="soleil"></i>
   <div><h2>Entrer en ville</h2><p>Tout passe par notre Discord. Il faut GTA V sur PC et FiveM.</p>${discord('Ouvrir le Discord', 'btn') || '<p><strong>Le lien du Discord arrive bientôt.</strong></p>'}</div>
   <ol>
-   <li><h3>Rejoignez le Discord</h3>C'est là que sont le staff, les annonces et les tickets.</li>
-   <li><h3>Acceptez le <a href="/reglement/">règlement</a></h3>Dans le salon « devenir-citoyen ». Vous recevez le rôle Citoyen.</li>
-   <li><h3>Connectez-vous</h3>${C.connexion ? `Dans FiveM, touche F8, puis collez cette ligne&nbsp;:<div class="adresse"><code id="cx">${e(C.connexion)}</code><button class="btn" id="copier">Copier</button></div>` : "Dans FiveM, avec l'adresse donnée sur le Discord."}</li>
-  </ol></div></section>
+   <li><div><h3>Rejoignez le Discord</h3>C'est là que sont le staff, les annonces et les tickets.</div></li>
+   <li><div><h3>Acceptez le <a href="/reglement/">règlement</a></h3>Dans le salon « devenir-citoyen ». Vous recevez le rôle Citoyen.</div></li>
+   <li><div><h3>Connectez-vous</h3>${C.connexion ? `Dans FiveM, touche F8, puis collez cette ligne&nbsp;:<div class="adresse"><code id="cx">${e(C.connexion)}</code><button class="btn" id="copier">Copier</button></div>` : "Dans FiveM, avec l'adresse donnée sur le Discord."}</div></li>
+  </ol></div></div></section>
  <div class="vide"></div>
 </main>${FILM ? '<dialog id="film" aria-label="Bande-annonce"><video controls playsinline preload="none" src="/img/bande-annonce.mp4"></video><button class="btn rose" id="fermer">Fermer</button></dialog>' : ''}`)
 
