@@ -100,10 +100,10 @@ fs.rmSync(sortie, { recursive: true, force: true })
 for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
+  ['course', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],
   ['police', 'Police et secours', 'LSPD, BCSO, SAMS et pompiers. Patrouilles, dispatch, interventions et enquêtes.', '#12397f'],
   ['braquage', 'Illégal', 'Gangs, territoires et braquages à préparer en équipe.', '#7d1322'],
   ['lowrider', 'Custom', 'Un atelier tenu par des joueurs : peinture, moteur, suspensions.', '#07626b'],
-  ['course', 'Courses de rue', 'On se retrouve la nuit, on mise, et la police peut arriver.', '#33186e'],
   ['cafe', 'Commerces', 'Restaurants, concession, salon de coiffure, tatoueur : chaque patron gère son affaire.', '#b2480f'],
   ['route', 'Hors de la ville', 'Pêche, chasse, camping et postes de contrôle sur les routes du désert.', '#8a2446'],
 ]
