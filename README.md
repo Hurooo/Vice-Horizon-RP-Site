@@ -1,6 +1,6 @@
 # Vice Horizon RP, le site
 
-Accueil, règlement, boutique et mentions légales. HTML, CSS et JavaScript simples, sans bibliothèque. `construire.js` écrit les pages dans `sortie/`, `api/` lit Tebex.
+Accueil, règlement, boutique et mentions légales. HTML, CSS et JavaScript simples, sans bibliothèque. `construire.js` écrit les pages dans `sortie/`, `accueil.js` contient l'accueil, `api/` lit Tebex.
 
 **Ce dépôt est public** : jamais de mot de passe, de clé secrète ni d'adresse du serveur dedans.
 
@@ -10,6 +10,11 @@ Accueil, règlement, boutique et mentions légales. HTML, CSS et JavaScript simp
 - **Règlement illégal** : `illegal.txt`. `# Chapitre`, `- ` règle, `-- ` détail, `! ` phrase mise en avant.
 - **Discord, connexion** : `reglages.json`. Une ligne vide cache ce qui va avec.
 - **Mentions légales, conditions, confidentialité, cookies** : le dossier `legal/`. `# Titre`, `- ` pour une liste.
+
+- **Accueil** : `accueil.js`. N'y écrire que ce qui existe sur le serveur.
+- **Actualités** : `actualites.txt`, `JJ/MM/AAAA | Titre | Détail`. Les six premières s'affichent.
+- **Photos** : dans `img/`, en deux tailles, `nom-900.webp` et `nom-1600.webp`.
+- **Cinématique d'ouverture** : `ouverture.js`, une fois par visite. Elle se passe d'un clic et ne se joue pas si le visiteur a demandé moins d'animations.
 
 Chaque push sur `main` publie le site.
 

@@ -56,81 +56,66 @@ function reglement() {
 }
 // Le cadre ----------------------------------------------------------------------------------
 
-const MENU = [['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique']]
+const MENU = [['/#ville', 'La ville'], ['/#metiers', 'Métiers'], ['/#rejoindre', 'Rejoindre'], ['/reglement/', 'Règlement'], ['/boutique/', 'Boutique']]
 const LEGAL = [['/mentions-legales/', 'Mentions légales'], ['/conditions/', "Conditions d'utilisation"], ['/confidentialite/', 'Confidentialité'], ['/cookies/', 'Cookies']]
 const lien = ([u, n], ici) => `<a href="${u}"${u === ici || (u !== '/' && ici?.startsWith(u)) ? ' aria-current="page"' : ''}>${n}</a>`
 const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
 
 function page(url, titre, texte, corps, sombre) {
+  const accueil = url === '/', adresse = e(C.site + url), logo = marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')
+  const fiche = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Vice Horizon RP', url: C.site + '/', inLanguage: 'fr', description: texte }
   const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>${e(titre)}</title>
 <meta name="description" content="${e(texte)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="${sombre ? '#050505' : '#0e0b10'}">
+<meta name="theme-color" content="#08080a">
+${url === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${adresse}"><meta property="og:url" content="${adresse}">`}
+<meta property="og:site_name" content="Vice Horizon RP"><meta property="og:locale" content="fr_FR"><meta property="og:type" content="website">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
-<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/neon.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${e(C.site)}/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
-<link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${marque('style.css')}">
-</head><body${sombre ? ' class="sombre"' : ''}>
+<link rel="preload" href="/police/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${marque('style.css')}">${accueil ? `
+<script type="application/ld+json">${JSON.stringify(fiche).replace(/</g, '\\u003c')}</script>
+<script src="${marque('ouverture.js')}"></script>` : ''}
+</head><body class="${accueil ? 'accueil' : sombre ? 'sombre' : 'dedans'}">
+<a class="passer" href="#contenu">Aller au contenu</a>${accueil ? `<canvas id="ouverture" aria-hidden="true" data-logo="${marque('img/logo-grand.webp')}"></canvas>` : ''}
 <header><div class="large">
- <a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="74" height="52"></a>
- <nav>${MENU.map(l => lien(l, url)).join('')}</nav>
- ${discord('Discord', 'btn rose')}
+ <a class="logo" href="/" aria-label="Vice Horizon, accueil"><img src="${logo}" alt="" width="86" height="60"></a>
+ <button class="ouvrir" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+ <nav id="menu" popover aria-label="Menu principal"><button class="fermer" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu"></button>${MENU.map(l => lien(l, url)).join('')}${discord('Discord', 'btn rose')}</nav>
 </div></header>
-${corps}
-<footer>${url === '/' ? '' : `<div class="ville-nuit"><img src="${marque('img/marina.webp')}" alt="" width="2000" height="980" loading="lazy"></div>`}<div class="large">
- <div class="marque"><a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="137" height="96" loading="lazy"></a><p>Serveur FiveM français, roleplay sérieux.</p></div>
- <div><h2>Le serveur</h2>${[MENU[0], MENU[1], ['/reglement/illegal/', 'Règlement illégal'], MENU[2]].map(l => lien(l)).join('')}</div>
+${accueil ? corps : corps.replace('<main', '<main id="contenu"')}
+<footer><div class="large">
+ <div class="marque"><a href="/" aria-label="Accueil"><img src="${logo}" alt="Vice Horizon" width="137" height="96" loading="lazy"></a><p>Serveur FiveM français, roleplay sérieux.</p></div>
+ <div><h2>Le serveur</h2>${[['/', 'Accueil'], ['/reglement/', 'Règlement'], ['/reglement/illegal/', 'Règlement illégal'], ['/boutique/', 'Boutique']].map(l => lien(l)).join('')}</div>
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : ''}
+<script src="${marque('site.js')}"></script>${accueil ? `<script src="${marque('ville.js')}"></script>` : ''}
 </body></html>
 `
+  if (url !== '/404.html') ADRESSES.push(C.site + url)
   const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
   fs.mkdirSync(path.dirname(f), { recursive: true })
   fs.writeFileSync(f, html)
 }
 
+const ADRESSES = []
+
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'ville.js', 'ouverture.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
-const PLANS = [
-  ['mapping', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],
-  ['police', 'Police et secours', 'LSPD, BCSO, SAMS et pompiers. Patrouilles, dispatch, interventions et enquêtes.', '#12397f'],
-  ['braquage', 'Illégal', 'Gangs, territoires et braquages à préparer en équipe.', '#7d1322'],
-  ['lowrider', 'Custom', 'Un atelier tenu par des joueurs : peinture, moteur, suspensions.', '#07626b'],
-  ['cafe', 'Commerces', 'Restaurants, concession, salon de coiffure, tatoueur : chaque patron gère son affaire.', '#b2480f'],
-  ['route', 'Hors de la ville', 'Pêche, chasse, camping et postes de contrôle sur les routes du désert.', '#8a2446'],
-]
-page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
- <section class="tete">
-  <img src="${marque('img/neon.jpg')}" alt="Une voiture en plein drift, dans la fumée, entourée du nom Vice Horizon en néon" width="1920" height="1080">
-  <video muted loop playsinline aria-hidden="true" data-film="${marque('img/neon.mp4')}" data-petit="${marque('img/neon-petit.mp4')}"></video><canvas id="neon" aria-hidden="true"></canvas>
-  <div class="large"><h1 class="lu">Vice Horizon RP</h1><p>Serveur FiveM français.<br>Roleplay sérieux, entrée par notre Discord.</p>
-   <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
- </section>
- <section class="ville" id="vivre" aria-label="Ce qu'on peut y vivre"><canvas id="scenes" aria-hidden="true"></canvas><div class="large"><h2>Ce qu'on peut y vivre</h2></div>
-  <div class="plans">${PLANS.map(p => `
-   <figure data-fond="${p[3]}" data-scene="${p[0]}" data-plan="${marque(`img/${p[0]}-plan.webp`)}"><div class="vue"><img src="${marque(`img/${p[0]}.${p[0] === 'mapping' ? 'webp' : 'jpg'}`)}" alt="" width="1600" height="686" loading="lazy"></div><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
-  </div>
-  <div class="tourner" hidden><button type="button" data-pas="-1" aria-label="Scène précédente">←</button><button type="button" data-pas="1" aria-label="Scène suivante">→</button><span aria-hidden="true"></span></div>
- </section>
- <section class="entrer" id="entrer">
-  <div class="marina"><picture><source media="(max-aspect-ratio:3/2)" srcset="${marque('img/entree-haute.jpg')}"><img src="${marque('img/entree.jpg')}" alt="La marina de nuit, avec « Entrer en ville » en néon dans le ciel" width="1920" height="1000" loading="lazy"></picture>
-   <canvas id="entree" aria-hidden="true" data-marina="${marque('img/marina-nette.webp')}" data-plans="${marque('img/marina-plans.webp')}"></canvas>
-   <h2 class="lu">Entrer en ville</h2>${discord('Ouvrir le Discord <span aria-hidden="true">→</span>', 'btn rose') || '<p><strong>Le lien du Discord arrive bientôt.</strong></p>'}</div>
-  <ol class="large">
-   <li><h3>Rejoignez le Discord</h3><p>C'est là que sont le staff, les annonces et les tickets. Il vous faut GTA V sur PC et FiveM.</p></li>
-   <li><h3>Acceptez le <a href="/reglement/">règlement</a></h3><p>Dans le salon « devenir-citoyen ». Vous recevez le rôle Citoyen.</p></li>
-   <li><h3>Connectez-vous</h3>${C.connexion ? `<p>Dans FiveM, touche F8, puis collez cette ligne&nbsp;:</p><div class="adresse"><code id="cx">${e(C.connexion)}</code><button class="btn" id="copier">Copier</button></div>` : "<p>Dans FiveM, avec l'adresse donnée sur le Discord.</p>"}</li>
-  </ol></section>
- <div class="vide"></div>
-</main>${FILM ? '<dialog id="film" aria-label="Bande-annonce"><video controls playsinline preload="none" src="/img/bande-annonce.mp4"></video><button class="btn rose" id="fermer">Fermer</button></dialog>' : ''}`)
+// actualites.txt : « 25/12/2026 | Titre | Détail facultatif ».
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+const actualites = lire(ici('actualites.txt')).split(/\r?\n/).flatMap(l => {
+  const [le, titre, detail = ''] = l.split('|').map(x => x.trim()), d = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(le)
+  return d && titre && MOIS[d[2] - 1] ? [{ iso: `${d[3]}-${d[2]}-${d[1]}`, jour: `${d[1] === '01' ? '1er' : +d[1]} ${MOIS[d[2] - 1]}`, titre, detail }] : []
+}).slice(0, 6)
+page('/', 'Vice Horizon RP, serveur FiveM français de roleplay sérieux', "Une ville inspirée de Miami, en 2027. Police, secours, illégal, entreprises, automobile : faites vivre votre personnage sur Vice Horizon, serveur FiveM français.", require('./accueil.js')({ e, marque, discord, C, FILM, actualites }))
 
 // Les deux règlements, l'un à côté de l'autre.
 const ongletsRegles = u => `<div class="onglets">${[['/reglement/', 'Général'], ['/reglement/illegal/', 'Illégal']].map(([l, n]) => `<a href="${l}"${l === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`
@@ -211,5 +196,9 @@ legal('/confidentialite/', 'Politique de confidentialité', 'Les données utilis
 legal('/cookies/', 'Politique relative aux cookies', 'Les cookies sur le site de Vice Horizon RP.')
 
 page('/404.html', 'Page introuvable, Vice Horizon RP', "Cette page n'existe pas.", `<main class="large page"><h1>Page introuvable</h1><p class="gris">L'adresse a changé ou n'existe pas.</p><p><a class="btn rose" href="/">Revenir à l'accueil</a></p></main>`)
+
+fs.writeFileSync(path.join(sortie, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${C.site}/sitemap.xml\n`)
+fs.writeFileSync(path.join(sortie, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${ADRESSES.map(a => `<url><loc>${e(a)}</loc></url>`).join('')}</urlset>\n`)
+fs.copyFileSync(ici('img/icone.png'), path.join(sortie, 'favicon.ico'))
 
 console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles, 0)} règles.`)

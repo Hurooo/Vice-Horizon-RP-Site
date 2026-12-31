@@ -33,7 +33,7 @@ void main(){
  float eau=pl.y*step(.44,u.y);c+=(ROSE*(r.b*.62+r.r*.55)+CYAN*.035)*cre*eau*smoothstep(1.02,.62,u.y);c+=ROSE*feux*.05*eau*cre;
  // Un peu de brume au ras de l'eau
  float br=nuage(vec2(u.x*4.-t*.05,u.y*12.+t*.03));c+=mix(ROSE,CYAN,smoothstep(.2,.9,u.x))*smoothstep(.5,.9,br)*exp(-pow((u.y-.63)*9.,2.))*.12;
- c=mix(c,vec3(.055,.043,.063),max(smoothstep(.72,1.,p.y)*.94,smoothstep(.8,1.,u.y)));c=mix(vec3(.055,.043,.063),c,smoothstep(0.,.09,p.y));
+ c=mix(c,vec3(.031,.031,.039),max(smoothstep(.72,1.,p.y)*.94,smoothstep(.8,1.,u.y)));c=mix(vec3(.031,.031,.039),c,smoothstep(0.,.09,p.y));
  c+=(h(p*vec2(1931.,1097.)+fract(t))-.5)*.016;gl_FragColor=vec4(c,1.);}`;
 
 // Le titre : chaque mot a sa place (gauche, droite, ligne), pour contourner la tour. Rend l'image et la place de chaque lettre.
