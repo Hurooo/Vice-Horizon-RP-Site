@@ -86,7 +86,7 @@ ${corps}
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : ''}
+<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : ''}
 </body></html>
 `
   const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
@@ -97,7 +97,7 @@ ${corps}
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
   ['course', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],
@@ -114,9 +114,9 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
   <div class="large"><h1 class="lu">Vice Horizon RP</h1><p>Serveur FiveM français.<br>Roleplay sérieux, entrée par notre Discord.</p>
    <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
  </section>
- <section class="ville" id="vivre" aria-label="Ce qu'on peut y vivre"><div class="large"><h2>Ce qu'on peut y vivre</h2></div>
+ <section class="ville" id="vivre" aria-label="Ce qu'on peut y vivre"><canvas id="scenes" aria-hidden="true"></canvas><div class="large"><h2>Ce qu'on peut y vivre</h2></div>
   <div class="plans">${PLANS.map(p => `
-   <figure data-fond="${p[3]}"><div class="vue"><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"></div><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
+   <figure data-fond="${p[3]}" data-scene="${p[0]}" data-plan="${marque(`img/${p[0]}-plan.webp`)}"><div class="vue"><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"></div><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
   </div>
   <div class="tourner" hidden><button type="button" data-pas="-1" aria-label="Scène précédente">←</button><button type="button" data-pas="1" aria-label="Scène suivante">→</button><span aria-hidden="true"></span></div>
  </section>

@@ -52,6 +52,13 @@ nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 .vitrine .la figcaption{visibility:visible;opacity:1;transition:opacity .5s .4s}
 .vitrine h3{margin:0;font-size:clamp(48px,7.6vw,124px);line-height:.9;letter-spacing:-.05em;font-weight:700}
 .vitrine figcaption p{margin-top:22px;font-size:19px;max-width:30ch}
+/* La même vitrine, en néon (scenes.js) : la photo est dans la toile, il ne reste que le texte, les flèches et la suivante. */
+#scenes{display:none}
+.vitrine.neons{--h:clamp(600px,100vh,1200px);background:#0e0b10}.neons #scenes{display:block;position:absolute;inset:0;width:100%;height:100%}
+.neons::before{display:none}.neons h2{opacity:0}
+.neons .la .vue{opacity:0;transition:none}.neons .avant .vue{opacity:0;transition:none}
+.neons .vue{clip-path:inset(0 round 48px)}
+.neons h3{font-size:clamp(28px,2.7vw,42px);letter-spacing:-.02em;line-height:1.1}.neons figcaption{bottom:calc(7% + 80px)}.neons figcaption p{margin-top:10px;font-size:18px;max-width:42ch;color:#dcd6de}
 .tourner{position:absolute;z-index:4;left:max(16px,4vw,calc(50vw - 640px + 4vw));bottom:7%;display:flex;gap:10px;align-items:center;font-weight:600}
 .tourner[hidden]{display:none}
 .tourner button{width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:600 22px Poppins,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
@@ -167,6 +174,7 @@ nav a,.onglets a,.regles aside a,footer a{transition:background .2s,color .2s}
  .tete .large{flex-direction:column;align-items:stretch;gap:18px;padding-bottom:28px}
  .actions .btn{flex:1 1 100%}
  
+ .vitrine.neons{--h:min(92svh,780px)}.vitrine.neons .vue{clip-path:inset(0 round 40px)}.vitrine.neons .apres .vue{transform:translate(-16px,calc(var(--h) - 438px)) scale(.28)}.vitrine.neons figcaption{top:auto;bottom:112px}.vitrine.neons h3{font-size:28px;letter-spacing:-.02em;line-height:1.15}.vitrine.neons figcaption p{font-size:16px;margin-top:6px}
  .vitrine{--h:680px}.vitrine .vue{left:0;right:0;top:112px;width:100%;height:290px;clip-path:polygon(0 9%,100% 0,100% 91%,0 100%)}.vitrine .apres .vue{transform:translate(-16px,238px) scale(.3)}.vitrine .avant .vue{transform:translate(-90vw,-60px) scale(.6)}.vitrine figcaption{left:16px;right:16px;width:auto;bottom:auto;top:384px}.vitrine figcaption p{font-size:16px;margin-top:12px}.vitrine h3{font-size:clamp(38px,12vw,64px)}.tourner{bottom:36px}
  .regles{grid-template-columns:minmax(0,1fr);gap:28px}
  .marina{height:min(88svh,190vw);min-height:0}.entrer ol{grid-template-columns:minmax(0,1fr);gap:24px}

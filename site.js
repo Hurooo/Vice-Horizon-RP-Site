@@ -42,6 +42,7 @@ if (ville) {
         });
         ville.style.setProperty('--scene', scenes[n].dataset.fond);
         barre.lastElementChild.textContent = `${n + 1} / ${scenes.length}`;
+        ville.dataset.n = n; ville.dispatchEvent(new CustomEvent('scene', { detail: n }));
     };
     const geste = i => { seule = false; montrer(i); };
     ville.classList.add('vitrine'); barre.hidden = false; montrer(0);
@@ -54,7 +55,7 @@ if (ville) {
         ville.style.setProperty('--x', (e.clientX / innerWidth - .5) * 2); ville.style.setProperty('--y', ((e.clientY - ville.getBoundingClientRect().top) / ville.offsetHeight - .5) * 2);
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(l => visible = l[0].isIntersecting, { threshold: .5 }).observe(ville);
-    setInterval(() => { if (seule && visible && !document.hidden && !ville.matches(':focus-within')) montrer(n + 1); }, 5000);
+    setInterval(() => { if (seule && visible && !document.hidden && !ville.matches(':focus-within')) montrer(n + 1); }, 7000);
 }
 
 // Ce qui est plus bas que l'écran arrive en douceur quand on y descend. Sans JavaScript, tout est déjà visible.
