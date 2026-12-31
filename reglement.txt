@@ -8,7 +8,7 @@ Les règles de l'illégal ont leur page : onglet Illégal, en haut.
 ## 1.1 Entrer en ville
 L'entrée passe par notre Discord. Dans le salon « devenir-citoyen », lisez le règlement puis acceptez-le : le rôle Citoyen arrive tout de suite, et il ouvre le serveur. Accepter le règlement, c'est s'engager à le respecter.
 ## 1.2 Conditions
-- Avoir 18 ans révolus. En acceptant le règlement, vous le confirmez : une fausse déclaration entraîne le retrait du rôle Citoyen. Le staff ne demande jamais de pièce d'identité ; n'en envoyez pas.
+- Le serveur est ouvert aux mineurs, avec l'autorisation de leurs parents ou représentants légaux. Le staff ne demande jamais de pièce d'identité ; n'en envoyez pas.
 - Un micro de qualité correcte, sans bruit de fond permanent. Pas de modificateur de voix, pas de musique ni de son diffusé dans le micro.
 - Parler français en jeu. Un accent joué pour son personnage est bienvenu, à condition de rester compréhensible.
 - Être présent sur le Discord du serveur, avec le compte qui a accepté le règlement : votre accès en jeu dépend de votre rôle Discord, vérifié à chaque connexion. Lancez Discord avant FiveM. Quitter le Discord, ou en être banni, ferme l'accès au serveur. Les annonces, les tickets et les décisions du staff y passent.
