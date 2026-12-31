@@ -2,15 +2,15 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto')
 const ici = f => path.join(__dirname, f), sortie = ici('sortie')
 const lire = f => { try { return fs.readFileSync(f, 'utf8') } catch { return '' } }
-// Échappe, et colle les « : ; ! ? » au mot d'avant.
-const e = t => String(t).replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+// Échappe, et colle les « : ; ! ? $ % » au mot d'avant.
+const e = t => String(t).replace(/ ([:;!?»$%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 
 // reglages.json. Un réglage Vercel du même nom, en majuscules, passe devant : DISCORD, CONNEXION...
 const C = JSON.parse(lire(ici('reglages.json')))
 for (const k in C) C[k] = String(process.env[k.toUpperCase()] ?? C[k]).trim()
 // Chez Vercel, l'adresse est celle du projet : vercel.app, puis le vrai domaine une fois ajouté.
 if (process.env.VERCEL_PROJECT_PRODUCTION_URL) C.site = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-for (const k of ['site', 'discord', 'reglement_complet']) if (C[k] && !C[k].startsWith('https://')) throw new Error(`${k} : le lien doit commencer par https://`)
+for (const k of ['site', 'discord']) if (C[k] && !C[k].startsWith('https://')) throw new Error(`${k} : le lien doit commencer par https://`)
 const FILM = fs.existsSync(ici('img/bande-annonce.mp4'))
 const marque = f => `/${f}?${crypto.createHash('sha1').update(fs.readFileSync(ici(f))).digest('hex').slice(0, 8)}`
 
@@ -24,15 +24,34 @@ const icone = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 // Les textes --------------------------------------------------------------------------------
 
-// reglement.txt : « # Chapitre », « ## Règle », puis le texte.
+// reglement.txt : « # Chapitre », « ## Règle », « - » liste, « | » ligne de tableau (la première est le titre), « ! » phrase mise en avant.
+// Avant le premier chapitre : l'introduction. Un article cité (« article 4.2 ») devient un lien.
 function reglement() {
-  const l = []
-  for (let t of lire(ici('reglement.txt')).split(/\r?\n/)) {
-    t = t.trim()
-    if (t.startsWith('## ')) { if (!l.length) l.push({ nom: 'Les bases', regles: [] }); l.at(-1).regles.push({ nom: t.slice(3), texte: [] }) }
-    else if (t.startsWith('# ')) l.push({ nom: t.slice(2), regles: [] })
-    else if (t && l.at(-1)?.regles.length) l.at(-1).regles.at(-1).texte.push(t)
+  const l = [{ nom: '', html: '', regles: 0 }], numero = t => t.match(/^(\d+)\.(\d+) /)
+  let bloc = '', article = false
+  const texte = t => e(t).replace(/article (\d+)\.(\d+)/g, '<a href="#a$1-$2">$&</a>')
+  const ajouter = h => { l.at(-1).html += h }
+  const ouvrir = b => {
+    if (b === bloc) return
+    if (bloc) ajouter(bloc === 'ul' ? '</ul>' : '</tbody></table></div>')
+    bloc = b
+    if (b === 'ul') ajouter('<ul>')
   }
+  const finir = () => { ouvrir(''); if (article) ajouter('</article>'); article = false }
+  for (const t of lire(ici('reglement.txt')).split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+    if (t.startsWith('## ')) {
+      finir(); article = true; l.at(-1).regles++
+      const n = numero(t.slice(3))
+      ajouter(`<article${n ? ` id="a${n[1]}-${n[2]}"` : ''}><h3>${n ? `<span>${n[1]}.${n[2]}</span> ` : ''}${e(n ? t.slice(3 + n[0].length) : t.slice(3))}</h3>`)
+    } else if (t.startsWith('# ')) { finir(); l.push({ nom: t.slice(2), html: '', regles: 0 }) }
+    else if (t.startsWith('- ')) { ouvrir('ul'); ajouter(`<li>${texte(t.slice(2))}</li>`) }
+    else if (t.startsWith('| ')) {
+      const c = t.slice(2).split(' | '), titre = bloc !== 'table'
+      ouvrir('table')
+      ajouter(titre ? `<div class="tableau"><table><thead><tr>${c.map(x => `<th scope="col">${texte(x)}</th>`).join('')}</tr></thead><tbody>` : `<tr>${c.map(x => `<td>${texte(x)}</td>`).join('')}</tr>`)
+    } else { ouvrir(''); ajouter(t.startsWith('! ') ? `<p class="fort">${texte(t.slice(2))}</p>` : `<p>${texte(t)}</p>`) }
+  }
+  finir()
   return l
 }
 // Le cadre ----------------------------------------------------------------------------------
@@ -112,11 +131,10 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
 
 // Les deux règlements, l'un à côté de l'autre.
 const ongletsRegles = u => `<div class="onglets">${[['/reglement/', 'Général'], ['/reglement/illegal/', 'Illégal']].map(([l, n]) => `<a href="${l}"${l === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`
-const R = reglement()
-page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page">${ongletsRegles('/reglement/')}<h1>Règlement</h1><p class="gris">${C.reglement_complet ? "L'essentiel est ici. En entrant en ville, vous acceptez le règlement complet." : "En entrant en ville, vous l'acceptez."}</p>
-${C.reglement_complet ? `<p><a class="btn rose" href="${e(C.reglement_complet)}" rel="noopener">Lire le règlement complet</a></p>` : ''}
-<div class="regles">${R.length > 1 ? `<aside>${R.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>` : ''}
-<div>${R.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.regles.map(y => `<article><h3>${e(y.nom)}</h3>${y.texte.map(t => `<p>${e(t)}</p>`).join('')}</article>`).join('')}</section>`).join('')}</div></div>
+const [DEBUT, ...R] = reglement()
+page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement complet de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page general">${ongletsRegles('/reglement/')}<h1>Règlement</h1><div class="intro">${DEBUT.html}</div>
+<div class="regles"><aside>${R.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
+<div>${R.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div>
 </main>`)
 
 // illegal.txt : « # Chapitre », « - » règle, « -- » détail de la règle du dessus, « ! » phrase mise en avant.
@@ -191,4 +209,4 @@ legal('/cookies/', 'Politique relative aux cookies', 'Les cookies sur le site de
 
 page('/404.html', 'Page introuvable, Vice Horizon RP', "Cette page n'existe pas.", `<main class="large page"><h1>Page introuvable</h1><p class="gris">L'adresse a changé ou n'existe pas.</p><p><a class="btn rose" href="/">Revenir à l'accueil</a></p></main>`)
 
-console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles.length, 0)} règles.`)
+console.log(`Site écrit dans sortie/ : ${R.reduce((n, c) => n + c.regles, 0)} règles.`)

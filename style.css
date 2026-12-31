@@ -75,6 +75,18 @@ footer .legal{grid-column:1/-1;font-size:13px;color:var(--gris);border-top:1px s
 .regles article{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--ligne);max-width:68ch}
 .regles article p{color:var(--gris);margin-top:6px}
 .page h1+p{margin:12px 0 32px}.page p a{color:var(--orange)}.page p a.btn{color:#1b0410}
+/* Le règlement général : articles numérotés, listes et tableaux. */
+.general .intro{max-width:72ch;margin-top:24px}.general .intro p{color:var(--gris);margin-top:12px}.general .intro .fort{color:var(--ink);margin:24px 0}
+.general aside{max-height:calc(100vh - 48px);overflow:auto;gap:0}.general aside a{padding:8px 14px;font-size:15px}
+.general h3 span{color:var(--rose);margin-right:6px;font-variant-numeric:tabular-nums}
+.general section>p,.general section>ul,.general section>.tableau{max-width:68ch;color:var(--gris);margin-top:12px}.general section>.fort{color:var(--ink);font-weight:600;font-size:19px}
+.general article{scroll-margin-top:24px}.general article:last-child{border:0;padding-bottom:0}.general .regles h2+article{margin-top:4px}
+.general .regles ul{padding-left:20px;margin-top:10px;color:var(--gris)}.general .regles li{margin-top:8px}.general .regles li::marker{color:var(--rose)}
+.general .fort+article{margin-top:22px}
+.tableau{overflow-x:auto;margin:16px 0;border:1px solid var(--ligne);border-radius:14px;background:var(--carte)}
+.tableau table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.tableau th,.tableau td{padding:11px 16px;text-align:left;vertical-align:top;color:var(--gris)}.tableau th{color:var(--ink);font-weight:600}
+.tableau td{border-top:1px solid var(--ligne)}.tableau td:first-child{color:var(--ink);min-width:130px}
 .regles section+section{margin-top:44px}.regles h2{font-size:26px;margin-bottom:22px}
 .texte h2{font-size:22px;margin:32px 0 8px}.texte p{max-width:68ch;color:var(--gris)}
 .packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
