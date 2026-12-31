@@ -69,7 +69,7 @@ function page(url, titre, texte, corps, sombre) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="${sombre ? '#050505' : '#0e0b10'}">
 <meta property="og:title" content="${e(titre)}"><meta property="og:description" content="${e(texte)}">
-<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/drift.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/neon.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
 <link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${marque('style.css')}">
@@ -86,7 +86,7 @@ ${corps}
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>
+<script src="${marque('site.js')}"></script>${url === '/' ? `<script src="${marque('tete.js')}"></script>` : ''}
 </body></html>
 `
   const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
@@ -97,7 +97,7 @@ ${corps}
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
   ['police', 'Police et secours', 'LSPD, BCSO, SAMS et pompiers. Patrouilles, dispatch, interventions et enquêtes.', '#12397f'],
@@ -109,12 +109,10 @@ const PLANS = [
 ]
 page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.', `<main>
  <section class="tete">
-  <video poster="${marque('img/drift.jpg')}" autoplay loop muted playsinline aria-label="Une voiture en plein drift sur le port">
-   <source src="${marque('img/drift-petit.mp4')}" type="video/mp4" media="(max-width:820px)"><source src="${marque('img/drift-4k.mp4')}" type="video/mp4"><source src="${marque('img/drift.mp4')}" type="video/mp4"></video>
-  <div class="large">
-   <div><h1>Vice Horizon RP</h1><p>Serveur FiveM français. Roleplay sérieux, entrée par notre Discord.</p>
-    <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
-  </div>
+  <img src="${marque('img/neon.jpg')}" alt="Une voiture en plein drift, dans la fumée, entourée du nom Vice Horizon en néon" width="1920" height="1080">
+  <video muted loop playsinline aria-hidden="true" data-film="${marque('img/neon.mp4')}" data-petit="${marque('img/neon-petit.mp4')}"></video><canvas id="neon" aria-hidden="true"></canvas>
+  <div class="large"><h1 class="lu">Vice Horizon RP</h1><p>Serveur FiveM français.<br>Roleplay sérieux, entrée par notre Discord.</p>
+   <div class="actions"><a class="btn rose" href="#entrer">Rejoindre la ville</a>${FILM ? '<button class="btn clair" id="voir">Bande-annonce</button>' : ''}</div></div>
  </section>
  <section class="ville" id="vivre" aria-label="Ce qu'on peut y vivre"><div class="large"><h2>Ce qu'on peut y vivre</h2></div>
   <div class="plans">${PLANS.map(p => `

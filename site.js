@@ -28,10 +28,6 @@ if (copier) copier.onclick = async () => {
     setTimeout(() => copier.textContent = 'Copier', 1800);
 };
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-// Pas de vidéo qui tourne pour ceux qui ont demandé moins d'animations.
-const fond = document.querySelector('.tete video');
-if (fond && calme) { fond.autoplay = false; fond.pause(); }
-
 // La vitrine : une scène à la fois. Flèches, clic sur la suivante, clavier ou doigt. Elle avance seule jusqu'au premier geste.
 const ville = $('vivre');
 if (ville) {
