@@ -1,22 +1,22 @@
-Version 1.1, 22 décembre 2026.
-VICE HORIZON est un serveur FiveM 100 % français de jeu de rôle sérieux. Ici, on ne joue pas un personnage de jeu vidéo : on fait vivre quelqu'un, dans une ville qui a plus de trente ans de retard sur la nôtre. Pas de smartphone, pas d'internet, pas de GPS. Des cabines, des bipeurs, du liquide et de la débrouille.
+Version 1.2, 31 décembre 2026.
+VICE HORIZON est un serveur FiveM 100 % français de jeu de rôle sérieux. Ici, on ne joue pas un personnage de jeu vidéo : on fait vivre quelqu'un, dans une ville d'aujourd'hui, avec son téléphone, son travail et ses ennuis.
 Ce règlement existe pour que chacun vive de bonnes scènes. Il s'applique à tous, staff compris, en jeu comme sur le Discord. Se connecter au serveur, c'est l'accepter. Ne pas l'avoir lu n'excuse rien.
 ! Est-ce que ça sert le roleplay de tout le monde, ou seulement le mien ?
 Quand une situation n'est pas prévue par ce règlement, c'est la seule question qui compte. Le staff tranche dans cet esprit.
 Les règles de l'illégal ont leur page : onglet Illégal, en haut.
 # Accès au serveur et communauté
-## 1.1 Liste blanche
-Le serveur est sous liste blanche. On y entre après une candidature écrite, déposée sur le site du serveur avec son compte Discord, puis un échange avec le staff sur le Discord. Une fois la candidature acceptée, le staff vous donne le rôle Discord d'accès. Une candidature refusée peut être déposée de nouveau 72 heures après le refus : le motif s'affiche dans votre espace sur le site, le temps restant sur la page de candidature.
+## 1.1 Entrer en ville
+L'entrée passe par notre Discord. Dans le salon « devenir-citoyen », lisez le règlement puis acceptez-le : le rôle Citoyen arrive tout de suite, et il ouvre le serveur. Accepter le règlement, c'est s'engager à le respecter.
 ## 1.2 Conditions
-- Avoir 18 ans révolus. L'âge déclaré dans la candidature vous engage : une fausse déclaration entraîne le retrait de la liste blanche. Le staff ne demande jamais de pièce d'identité ; n'en envoyez pas.
+- Avoir 18 ans révolus. En acceptant le règlement, vous le confirmez : une fausse déclaration entraîne le retrait du rôle Citoyen. Le staff ne demande jamais de pièce d'identité ; n'en envoyez pas.
 - Un micro de qualité correcte, sans bruit de fond permanent. Pas de modificateur de voix, pas de musique ni de son diffusé dans le micro.
 - Parler français en jeu. Un accent joué pour son personnage est bienvenu, à condition de rester compréhensible.
-- Être présent sur le Discord du serveur, avec le compte qui a candidaté : votre accès en jeu dépend de votre rôle Discord, vérifié à chaque connexion. Lancez Discord avant FiveM. Quitter le Discord, ou en être banni, ferme l'accès au serveur. Les annonces, les tickets et les décisions du staff y passent.
+- Être présent sur le Discord du serveur, avec le compte qui a accepté le règlement : votre accès en jeu dépend de votre rôle Discord, vérifié à chaque connexion. Lancez Discord avant FiveM. Quitter le Discord, ou en être banni, ferme l'accès au serveur. Les annonces, les tickets et les décisions du staff y passent.
 ## 1.3 Un joueur, un compte, un personnage
 Chaque joueur a un seul compte Discord, un seul compte Rockstar et un seul personnage. Seuls les administrateurs disposent d'emplacements supplémentaires, pour leurs essais : ces personnages ne jouent jamais de scène. Le multicompte, le prêt ou la revente de compte et le contournement d'un bannissement entraînent un bannissement définitif de tous les comptes concernés.
 ## 1.4 Respect et contenus interdits
 Les personnages peuvent se détester ; les joueurs, non. Insultes hors jeu, harcèlement, menaces, propos racistes, sexistes, homophobes ou discriminatoires, moqueries sur la vie réelle de quelqu'un : tolérance zéro, en jeu comme sur le Discord.
-Les sujets lourds (violences sexuelles, torture détaillée, mutilations, suicide mis en scène) sont interdits en scène, même avec l'accord des participants. Une scène intime se suggère (« /do La porte se referme. »), elle ne se mime pas : les émotes à caractère sexuel sont interdites.
+Les sujets lourds (violences sexuelles, torture détaillée, mutilations, suicide mis en scène) sont interdits en scène, même avec l'accord des participants. Une scène intime se suggère (« /me referme la porte. »), elle ne se mime pas : les émotes à caractère sexuel sont interdites.
 # L'univers de Vice Horizon
 Vice Horizon prend place dans un univers contemporain librement inspiré de Miami et de l'esthétique de Grand Theft Auto V.
 L'action se déroule en 2027, dans une société fictive où les institutions, les organisations, les entreprises et les citoyens évoluent au sein d'un monde vivant.
@@ -24,11 +24,11 @@ L'univers de Vice Horizon possède sa propre histoire, ses propres figures et se
 Toutefois, rien n'interdit de s'inspirer de références réelles pour construire un personnage crédible, à condition que celui-ci conserve une identité et une histoire qui lui sont propres.
 # Les règles de base du roleplay
 ## 3.1 Rester dans son personnage
-En jeu, vous êtes votre personnage en permanence. Le hors-jeu (HRP) se limite au strict nécessaire et passe par le chat : /ooc pour les joueurs autour de vous, /hrp pour tout le serveur, /msg pour un joueur précis. Jamais pour influencer une scène.
-- Mélange RP / HRP : interdit de régler une scène en hors-jeu ou de raconter en jeu ce qui s'est dit hors jeu. Passer par /msg une information utile en jeu (position, nom, plan) est du MetaGaming.
-- En cas de problème pendant une scène (bug, désaccord), finissez la scène puis ouvrez un ticket, avec un clip si vous en avez un. Un joueur qui triche se signale tout de suite avec /report, puis par ticket : /report ne touche que les administrateurs connectés.
+En jeu, vous êtes votre personnage en permanence. Le hors-jeu (HRP) se limite au strict nécessaire et passe par le staff ou par un ticket sur le Discord. Jamais à voix haute en jeu, ni par un /me.
+- Mélange RP / HRP : interdit de régler une scène en hors-jeu ou de raconter en jeu ce qui s'est dit hors jeu. Donner par Discord une information utile en jeu (position, nom, plan) est du MetaGaming.
+- En cas de problème pendant une scène (bug, désaccord), finissez la scène puis ouvrez un ticket, avec un clip si vous en avez un. Un joueur qui triche se signale tout de suite : Alt + clic sur vous, Demander de l'aide au staff, ou /report. Puis par ticket, avec vos preuves.
 ## 3.2 MetaGaming
-Utiliser en jeu une information obtenue hors jeu est interdit : Discord, stream, vocal extérieur, discussion entre amis, nom affiché dans le chat à côté d'un /me. Votre personnage ne sait que ce qu'il a vu, entendu ou appris en jeu : un inconnu reste un inconnu tant qu'il ne s'est pas présenté.
+Utiliser en jeu une information obtenue hors jeu est interdit : Discord, stream, vocal extérieur, discussion entre amis, nom ou numéro affiché au-dessus d'une tête. Votre personnage ne sait que ce qu'il a vu, entendu ou appris en jeu : un inconnu reste un inconnu tant qu'il ne s'est pas présenté.
 ## 3.3 PowerGaming
 Imposer une action à quelqu'un sans lui laisser de réponse, faire ce qui est irréaliste ou impossible, ou profiter des limites du jeu pour gagner est interdit. Exemples : se relever d'une fusillade comme si de rien n'était, sortir une arme en étant menotté, écrire en /me le résultat d'une action sur quelqu'un (« je le désarme ») sans lui laisser le temps de répondre.
 ## 3.4 Valeur de la vie (FearRP)
@@ -37,21 +37,21 @@ Votre personnage tient à sa vie. Sous la menace d'une arme, on obéit, on négo
 Toute agression doit avoir une raison RP et être amenée par une scène : un conflit, une menace, un contexte. Tirer sur quelqu'un sans échange préalable est interdit. Une insulte ne justifie pas un meurtre. Les passants (PNJ) font partie de la ville. Les abattre ou les écraser sans raison est sanctionné comme un freekill (RDM) ou une conduite meurtrière (VDM).
 ## 3.6 ForceRP et fuite de scène
 Laissez à chacun la possibilité de jouer. N'imposez pas une scène écrite d'avance dont l'issue ne sert que vous : l'autre doit pouvoir réagir, négocier, fuir ou résister.
-Inversement, une scène se joue jusqu'au bout, même quand elle tourne mal pour vous. La fuir hors jeu (se déconnecter, ignorer les autres joueurs, passer en /hrp pour la couper) est interdit. Fuir en jeu, en courant ou en voiture, reste permis.
+Inversement, une scène se joue jusqu'au bout, même quand elle tourne mal pour vous. La fuir hors jeu (se déconnecter, ignorer les autres joueurs, parler hors jeu pour la couper) est interdit. Fuir en jeu, en courant ou en voiture, reste permis.
 ## 3.7 Déconnexion, absence et exploitation du jeu
 - Se déconnecter pendant une scène (poursuite, arrestation, braquage, prise d'otage) est sanctionné. En cas de crash, revenez et prévenez en ticket.
-- Absent du clavier (AFK) ? Mettez votre personnage à l'abri. Au-delà de 15 minutes, déconnectez-vous : les places sont comptées, et la paie récompense le jeu, pas la présence. S'en prendre à un joueur qui ne répond visiblement plus est interdit ; en cas de doute, demandez par /ooc.
+- Absent du clavier (AFK) ? Mettez votre personnage à l'abri. Au-delà de 15 minutes, déconnectez-vous : les places sont comptées, et la paie récompense le jeu, pas la présence. S'en prendre à un joueur qui ne répond visiblement plus est interdit ; en cas de doute, prévenez le staff.
 - Exploiter un bug, dupliquer de l'argent ou des objets, passer à travers les murs, utiliser un menu de triche, une macro ou un logiciel tiers : bannissement, et remise à zéro des gains.
 - Signaler un bug rapporte plus qu'il ne coûte : le staff sait être reconnaissant.
-## 3.8 Actions écrites (/me, /do)
-/me décrit ce que fait votre personnage, /do ce que les autres peuvent constater (un état, un détail, le résultat d'une action). Seuls les joueurs proches les lisent : une action n'est acquise que si l'autre a eu le temps de la lire et d'y répondre. Ces commandes décrivent ce que le jeu ne montre pas, elles ne forcent jamais un résultat.
+## 3.8 Actions écrites (/me)
+/me décrit ce que fait votre personnage, ou un détail que les autres peuvent constater. Le texte s'affiche au-dessus de votre tête, pour les joueurs proches seulement : une action n'est acquise que si l'autre a eu le temps de la lire et d'y répondre. Cette commande décrit ce que le jeu ne montre pas, elle ne force jamais un résultat.
 # Blessures, coma et mort
 ## 4.1 Le coma
-Un personnage tombé sous les balles, à l'arme blanche, dans un accident ou une chute est dans le coma. Il ne parle plus et ne donne aucune information. Il peut seulement « Prévenir les secours » (touche G) : c'est un passant qui a appelé.
-- Attendez les secours au moins 10 minutes avant de choisir « Aller à l'hôpital ». Si personne n'est venu au bout de 10 minutes, ou si aucun ambulancier n'est en service, vous pouvez partir. Un ambulancier ou le staff peut aussi vous laisser partir plus tôt.
+Un personnage tombé sous les balles, à l'arme blanche, dans un accident ou une chute est dans le coma. Il ne parle plus et ne donne aucune information. Il peut seulement « Appeler les secours » : c'est un passant qui a appelé.
+- Attendez les secours au moins 10 minutes avant de vous réveiller à l'hôpital. Si personne n'est venu au bout de 10 minutes, ou si aucun ambulancier n'est en service, vous pouvez partir. Un ambulancier ou le staff peut aussi vous laisser partir plus tôt.
 - Tant qu'une scène se joue autour de vous (arrestation, braquage, fusillade, enlèvement), vous restez à terre jusqu'à sa fin ou l'accord des joueurs présents.
 - Partir à l'hôpital pour échapper à la police ou pour garder ce que vous portez est sanctionné comme une déconnexion en scène.
-Un personnage assommé (poing, matraque, batte ou autre arme contondante : l'écran affiche « INCONSCIENT », sans bouton, une trentaine de secondes) n'est pas dans le coma. Il se relève sonné, garde ses souvenirs et ne repart pas aussitôt au combat.
+Un personnage assommé (poing, matraque, batte ou autre arme contondante) n'est pas dans le coma. Il se relève sonné, garde ses souvenirs et ne repart pas aussitôt au combat.
 ## 4.2 Oubli après un coma (NLR)
 Réveillé à l'hôpital, votre personnage a oublié les circonstances qui l'ont mené au coma : qui, où, pourquoi. Pendant 20 minutes, il ne revient pas sur les lieux (le bâtiment ou le pâté de maisons de la scène) et ne se venge pas.
 Réanimé sur place par les secours, il peut garder des souvenirs flous (une silhouette, une voiture), jamais un nom ni un visage précis. Il ne reprend pas part à la scène, s'en éloigne et n'y revient pas avant 20 minutes.
@@ -61,23 +61,23 @@ Une blessure se joue : on boite, on souffre, on consulte. Une fracture non soign
 Comme chaque joueur n'a qu'un personnage, sa mort définitive est une décision lourde. Elle n'a lieu que :
 - à la demande du joueur, pour son propre personnage ;
 - ou à la demande d'un autre joueur, argumentée par ticket (scènes, preuves) et validée par un administrateur.
-L'écran « VOUS ÊTES DÉCÉDÉ » et la housse mortuaire posée par les secours ne valent jamais mort définitive : pour le règlement, c'est un coma, avec l'oubli de l'article 4.2.
+L'écran de coma et la housse mortuaire posée par les secours ne valent jamais mort définitive : pour le règlement, c'est un coma, avec l'oubli de l'article 4.2.
 Un personnage mort définitivement ne revient pas. Le staff retire l'ancien personnage ; le joueur en crée un nouveau, qui repart de zéro, sans lien ni souvenir.
 # Zones protégées
 Certains lieux sont interdits à toute action criminelle (agression, vol, enlèvement, prise d'otage, trafic). Chaque zone comprend le bâtiment, son parking et ses accès immédiats :
 - l'hôpital de Pillbox Hill, ainsi que les centres médicaux de Sandy Shores et de Paleto Bay ;
 - le commissariat de Mission Row et les bureaux du shérif à Sandy Shores et à Paleto Bay ;
-- l'hôtel de ville de Rockford Hills, qui abrite la mairie, le palais de justice et le garant de caution ;
+- l'hôtel de ville de Rockford Hills, qui abrite la mairie et le palais de justice ;
 - la caserne des pompiers de Davis ;
 - l'auto-école.
 Une action commencée ailleurs ne se termine pas dans une zone protégée pour échapper aux conséquences. Une scène exceptionnelle dans une zone protégée (évasion du commissariat ou de l'hôpital, par exemple) demande l'accord préalable du staff.
 La prison de Bolingbroke n'est pas une zone protégée. Une évasion (portails forcés) ne se tente que si 3 policiers au moins sont en service, après un ticket au staff ; c'est un nouveau délit, et l'évadé reste recherché. Forcer les portails de la prison de l'extérieur ou attaquer un transfert de détenu demande l'accord préalable du staff.
-Les banques ne sont pas des zones protégées. Mais chacun y retire sa paie au guichet : guetter la sortie d'une banque pour dépouiller les clients les uns après les autres est interdit. Un vol à la sortie d'une banque vise une personne précise, pour une raison RP.
+Les banques ne sont pas des zones protégées. Mais chacun y passe pour son argent : guetter la sortie d'une banque pour dépouiller les clients les uns après les autres est interdit. Un vol à la sortie d'une banque vise une personne précise, pour une raison RP.
 # Forces de l'ordre, secours et justice
 ## 6.1 Police et shérif
-La police de Los Santos (LSPD, Mission Row) et le shérif du comté de Blaine appliquent la loi de 1994 avec les moyens de 1994. Dans ce règlement, « policier » désigne un agent de l'un ou de l'autre. Un agent corrompu ou « ripou » est possible, uniquement avec l'accord du staff et dans un cadre défini.
-Deux outils du menu de service n'existent pas en 1994 et ne s'utilisent pas : le lecteur de plaques automatique (/lecteurplaques) et le « suivi des bracelets » sur la carte. Une plaque se relève à l'œil et se vérifie par radio auprès de la centrale. Un bracelet électronique signale seulement que son porteur a quitté son domicile ou son périmètre : il ne donne pas sa position.
-Sur le terrain, un policier peut dresser une contravention et placer en cellule pour une courte peine, 30 minutes au plus, selon le barème de l'article 6.3. La mise en cellule suit une interpellation jouée et un motif annoncé. Au-delà, ou si la personne refuse de signer ou conteste, l'affaire passe au greffe du palais de justice.
+La police de Los Santos (LSPD, Mission Row) et le shérif du comté de Blaine font appliquer la loi. Dans ce règlement, « policier » désigne un agent de l'un ou de l'autre. Un agent corrompu ou « ripou » est possible, uniquement avec l'accord du staff et dans un cadre défini.
+Le radar, le lecteur de plaques et les bracelets électroniques sont des outils de service : ils servent une enquête ou un contrôle, jamais un intérêt personnel.
+Sur le terrain, un policier peut dresser une contravention et placer en cellule pour une courte peine, 30 minutes au plus, selon le Code pénal. La mise en cellule suit une interpellation jouée et un motif annoncé. Au-delà, ou si la personne refuse de signer ou conteste, l'affaire passe au greffe du palais de justice.
 ## 6.2 Secours et pompiers
 Les secours et les pompiers sont neutres. On ne les attaque pas, on ne les enlève pas et on ne les prend pas en otage pendant leur service. Un ambulancier ne témoigne pas contre un patient sans y être obligé en scène.
 Un incendie volontaire (benne, poubelle) est un acte criminel : il a une raison RP et ne se déclenche jamais dans une zone protégée. Chaque feu alerte les pompiers, les secours et la police : allumer des feux pour les faire sortir, les occuper ou pour le spectacle est interdit.
@@ -87,18 +87,9 @@ Au-delà d'une contravention, les affaires se jugent au palais de justice de Roc
 - Une affaire se défend avant l'audience : l'avocat dépose sa plaidoirie au dossier, et le juge la lit avant de trancher.
 - Le verdict est définitif et s'applique aussitôt : l'amende se règle au guichet d'une banque, la prison se purge à Bolingbroke. Il n'y a pas d'appel.
 - Le juge peut statuer en votre absence. Une peine de prison ainsi prononcée s'exécute sur-le-champ si vous êtes connecté, sinon dès votre retour en ville.
-- La caution se paie en liquide, par un proche, auprès du garant du palais de justice, quand il reste 45 minutes de peine au plus. Un même détenu ne peut être cautionné qu'une fois toutes les 2 heures.
 - Une décision de justice ne se conteste pas en ticket. Seul un abus hors jeu (peine sans scène, décision prise pour nuire au joueur) se signale au staff, selon l'article 9.2.
-Amendes et peines restent proportionnées à l'économie de 1994 : une heure de travail rapporte une cinquantaine de dollars. Barème de référence pour la police et le tribunal :
-| Infraction | Amende | Prison
-| Stationnement gênant | 25 $ | —
-| Excès de vitesse | 50 à 150 $ | —
-| Conduite dangereuse | 250 $ | —
-| Délit de fuite, refus d'obtempérer | 500 $ | 15 min au plus
-| Vol, agression, port d'arme illégal | 250 à 1 000 $ | 10 à 30 min
-| Braquage, enlèvement, trafic | 1 000 à 5 000 $ | 30 à 60 min
-| Meurtre, braquage de banque | 5 000 à 10 000 $ | 60 à 120 min
-Le juge peut s'écarter du barème en motivant sa décision. Une amende ou une peine manifestement disproportionnée, ou prononcée sans scène, est un abus hors jeu, sanctionné comme du PowerGaming.
+Les amendes et les peines suivent le Code pénal de la ville. La police, la justice et votre avocat y ont accès : demandez-leur ce que vous risquez.
+Le juge peut s'en écarter en motivant sa décision. Une amende ou une peine manifestement disproportionnée, ou prononcée sans scène, est un abus hors jeu, sanctionné comme du PowerGaming.
 ## 6.4 Uniformes et véhicules de service
 Se faire passer pour un policier, un shérif, un ambulancier, un pompier ou un juge, ou prendre un véhicule de service, demande une scène préparée et validée par le staff.
 Prendre la tenue d'un agent se joue en scène (menace, agent maîtrisé), jamais par un vol à la tire en passant. La porter ensuite pour tromper quelqu'un demande le même accord du staff.
@@ -113,10 +104,10 @@ Prendre la tenue d'un agent se joue en scène (menace, agent maîtrisé), jamais
 Les aéronefs s'achètent à l'aéroport de Los Santos, mais on ne vole pas sans brevet de pilote. Le brevet se demande au staff par ticket, puis la carte se retire en mairie. Décollage et atterrissage sur un aérodrome ou une hélistation, jamais en pleine rue. Pas de vol au ras des toits en ville. Un aéronef ne sert ni à fuir la police ni à une action criminelle sans accord préalable du staff. Les appareils militaires sont réservés aux événements du staff.
 # Économie et boutique
 ## 8.1 La boutique
-Le serveur se finance uniquement par sa boutique officielle (Tebex). Aucun autre moyen de paiement n'est reconnu : personne du staff ne vous demandera jamais de payer autrement. La boutique ne vend aucun avantage en jeu : ni argent, ni arme, ni véhicule, ni personnage supplémentaire.
-Un achat est un soutien au serveur : il ne protège d'aucune sanction et ne donne aucun droit sur les décisions du staff. Un bannissement, temporaire ou définitif, n'ouvre droit à aucun remboursement. Pour toute autre demande, adressez-vous à Tebex, qui applique ses propres conditions. Une contestation de paiement auprès de votre banque entraîne la perte des avantages achetés.
+Le serveur se finance uniquement par sa boutique officielle (Tebex). Aucun autre moyen de paiement n'est reconnu : personne du staff ne vous demandera jamais de payer autrement. On y prend des coins, à dépenser en ville : véhicules, logements, animaux, plaques ou numéro au choix, entre autres. Elle ne vend ni argent du jeu, ni arme, ni personnage supplémentaire.
+Un achat est un soutien au serveur : il ne protège d'aucune sanction et ne donne aucun droit sur les décisions du staff. Un bannissement, temporaire ou définitif, n'ouvre droit à aucun remboursement. Pour toute autre demande, adressez-vous à Tebex, qui applique ses propres conditions. Une contestation de paiement auprès de votre banque entraîne la reprise des coins du pack, même déjà dépensés.
 ## 8.2 Argent réel
-Vendre ou acheter contre de l'argent réel un compte, un personnage, un objet, un véhicule, un logement ou de l'argent du jeu est interdit et entraîne un bannissement définitif des deux parties.
+En dehors de la boutique, vendre ou acheter contre de l'argent réel un compte, un personnage, un objet, un véhicule, un logement ou de l'argent du jeu est interdit et entraîne un bannissement définitif des deux parties.
 ## 8.3 Échanges et dons
 Les échanges entre personnages se font en jeu. Donner ses biens à un ami avant un bannissement ou une mort définitive est un contournement, sanctionné comme tel.
 # Le staff et les sanctions
@@ -136,7 +127,6 @@ Un membre du staff en service agit hors personnage. Il ne se sert jamais de ses 
 Le staff adapte la sanction au contexte et aux antécédents. Les durées du barème sont des bannissements temporaires. Les avertissements s'additionnent et restent inscrits à votre dossier : au troisième, un administrateur prononce un bannissement de 1 jour ; au cinquième, un bannissement de 7 jours.
 | Infraction | Première fois | Récidive
 | Hors-jeu en scène, mélange RP / HRP | Avertissement | 1 jour
-| Anachronisme volontaire | Avertissement | 1 jour
 | Oubli après coma non respecté (NLR) | Avertissement | 1 jour
 | Inactivité prolongée (AFK) | Expulsion | Avertissement
 | NoFear, PowerGaming | Avertissement ou 1 jour | 3 à 7 jours
@@ -157,7 +147,7 @@ Le staff adapte la sanction au contexte et aux antécédents. Les durées du bar
 | Transaction en argent réel | Définitif | —
 | Usurpation d'un membre du staff | Définitif | —
 | Autre manquement au règlement | Avertissement ou 1 jour | Selon gravité
-Un bannissement définitif s'accompagne du retrait de la liste blanche : le compte Discord concerné ne peut plus entrer sur le serveur, quel que soit le compte Rockstar utilisé.
+Un bannissement définitif s'accompagne du retrait du rôle Citoyen : le compte Discord concerné ne peut plus entrer sur le serveur, quel que soit le compte Rockstar utilisé.
 # Discord, streams et vidéos
 ## 10.1 Le Discord
 Le Discord suit les mêmes règles de respect que le jeu. Pas de publicité pour un autre serveur, pas de contenu choquant, pas de spam, pas de mention abusive du staff.
