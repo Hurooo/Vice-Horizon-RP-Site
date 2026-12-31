@@ -86,7 +86,7 @@ ${url === '/' ? `<canvas id="ouverture" aria-hidden="true" data-logo="${marque('
 ${corps}
 <footer>${url === '/' ? '' : `<div class="ville-nuit"><img src="${marque('img/marina.webp')}" alt="" width="2000" height="980" loading="lazy"></div>`}<div class="large">
  <div class="marque"><a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="137" height="96" loading="lazy"></a><p>Serveur FiveM français, roleplay sérieux.</p></div>
- <div><h2>Le serveur</h2>${[MENU[0], MENU[1], ['/reglement/illegal/', 'Règlement illégal'], MENU[2]].map(l => lien(l)).join('')}</div>
+ <div><h2>Le serveur</h2>${[MENU[0], MENU[1], ['/reglement/legal/', 'Règlement légal'], ['/reglement/illegal/', 'Règlement illégal'], ['/reglement/morts/', 'Morts RP et wipe'], MENU[2]].map(l => lien(l)).join('')}</div>
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
@@ -137,34 +137,46 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
 </main>${FILM ? '<dialog id="film" aria-label="Bande-annonce"><video controls playsinline preload="none" src="/img/bande-annonce.mp4"></video><button class="btn rose" id="fermer">Fermer</button></dialog>' : ''}`)
 
 // Les deux règlements, l'un à côté de l'autre.
-const ongletsRegles = u => `<div class="onglets">${[['/reglement/', 'Général'], ['/reglement/illegal/', 'Illégal']].map(([l, n]) => `<a href="${l}"${l === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`
+const ongletsRegles = u => `<div class="onglets">${[['/reglement/', 'Général'], ['/reglement/legal/', 'Légal'], ['/reglement/illegal/', 'Illégal'], ['/reglement/morts/', 'Morts RP et wipe']].map(([l, n]) => `<a href="${l}"${l === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`
 const [DEBUT, ...R] = reglement()
 page('/reglement/', 'Règlement, Vice Horizon RP', "Le règlement complet de Vice Horizon RP. En entrant en ville, vous l'acceptez.", `<main class="large page general">${ongletsRegles('/reglement/')}<h1>Règlement</h1><div class="intro">${DEBUT.html}</div>
 <div class="regles"><aside>${R.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
 <div>${R.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div>
 </main>`)
 
-// illegal.txt : « # Chapitre », « - » règle, « -- » détail de la règle du dessus, « ! » phrase mise en avant.
-function illegal() {
+// legal.txt, illegal.txt et morts.txt : « # Chapitre », « - » règle, « -- » détail de la règle du dessus, « ! » phrase mise en avant.
+// Un article cité (« article 4.4 ») mène au règlement général.
+function regles(fichier) {
+  const texte = t => e(t).replace(/article (\d+)\.(\d+)/g, '<a href="/reglement/#a$1-$2">$&</a>')
   const l = [{ nom: '', html: '' }]
   let puce = 0
   const fermer = n => { while (puce > n) { l.at(-1).html += '</li></ul>'; puce-- } }
-  for (const t of lire(ici('illegal.txt')).split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+  for (const t of lire(ici(fichier)).split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
     const n = t.startsWith('-- ') ? 2 : t.startsWith('- ') ? 1 : 0
     if (!n) {
       fermer(0)
       if (t.startsWith('# ')) l.push({ nom: t.slice(2), html: '' })
-      else l.at(-1).html += t.startsWith('! ') ? `<p class="fort">${e(t.slice(2))}</p>` : `<p>${e(t)}</p>`
+      else l.at(-1).html += t.startsWith('! ') ? `<p class="fort">${texte(t.slice(2))}</p>` : `<p>${texte(t)}</p>`
       continue
     }
     fermer(n)
-    l.at(-1).html += puce === n ? `</li><li>${e(t.slice(n + 1))}` : `<ul><li>${e(t.slice(n + 1))}`
+    l.at(-1).html += puce === n ? `</li><li>${texte(t.slice(n + 1))}` : `<ul><li>${texte(t.slice(n + 1))}`
     puce = n
   }
   fermer(0)
   return l
 }
-const [INTRO, ...I] = illegal()
+const pageRegles = (url, fichier, titre, texte) => {
+  const [debut, ...l] = regles(fichier)
+  page(url, `${titre}, Vice Horizon RP`, texte, `<main class="large page general">${ongletsRegles(url)}<h1>${titre}</h1><div class="intro">${debut.html}</div>
+<div class="regles"><aside>${l.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
+<div>${l.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div>
+</main>`)
+}
+pageRegles('/reglement/legal/', 'legal.txt', 'Règlement légal', 'Entreprises, police, secours, véhicules : les règles du légal sur Vice Horizon RP.')
+pageRegles('/reglement/morts/', 'morts.txt', 'Morts RP et wipe', 'Quand un personnage meurt pour de bon, et comment repartir de zéro sur Vice Horizon RP.')
+
+const [INTRO, ...I] = regles('illegal.txt')
 page('/reglement/illegal/', "Règlement illégal, Vice Horizon RP", "Braquages, gangs, laboratoires, conflits : les règles de l'illégal sur Vice Horizon RP.", `<main>
 <section class="ombre"><img class="scene" src="${marque('img/illegal.jpg')}" alt=""><canvas id="nuit" aria-hidden="true"></canvas><div class="large"><img src="${marque('img/logo-illegal.webp')}" alt="" width="440" height="302"><div><h1>Règlement illégal</h1><p>RP is RP.</p></div></div></section>
 <div class="large page">${ongletsRegles('/reglement/illegal/')}<div class="intro">${INTRO.html}</div>

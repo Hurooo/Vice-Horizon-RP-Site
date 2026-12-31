@@ -1,0 +1,66 @@
+Tenir un commerce, soigner, enquêter, défendre un client, vendre une maison : le légal fait tourner la ville autant que l'illégal. Cette page donne le cadre. Elle complète le règlement général, qui s'applique ici aussi.
+On préfère la discussion à la sanction. Une idée qui sort du cadre ? Ouvrez un ticket : si elle apporte du jeu, on trouvera une solution.
+! Une entreprise ou un uniforme sert d'abord à donner du jeu aux autres.
+# Diriger une entreprise
+- Être patron, c'est faire vivre un lieu pour toute la ville. On ne vous demande pas d'être là tous les soirs, mais de ne pas laisser votre équipe sans nouvelles.
+- Vous partez quelques jours ? Dites-le à votre équipe et au staff, par ticket, et confiez les clés à quelqu'un.
+- Au bout de dix jours sans un mot, le staff vous contacte. Sans réponse, il peut remettre l'entreprise à quelqu'un de l'équipe ou à un nouveau patron.
+- Une entreprise déclare ses recettes à l'IRS et paie ses impôts. Oublier une semaine se règle en jeu, avec l'IRS.
+- Il n'y a pas de nombre maximum d'employés pour le moment. Recrutez selon vos besoins, et laissez aussi du monde aux autres.
+# Ouvrir ses portes
+- Certains métiers manquent à tout le monde quand ils sont fermés : mécaniciens, concession, secours, police. Leurs équipes essaient d'ouvrir régulièrement, surtout le soir.
+- Les autres ouvrent quand ils peuvent. Une petite équipe présente vaut mieux qu'une grande qu'on ne voit jamais.
+- Si une direction bloque durablement un métier essentiel, le staff en parle d'abord avec elle. Changer de patron vient en dernier.
+# Entreprises et groupes
+- Un groupe tient une seule entreprise à la fois, prête-noms compris. Un projet qui en demande une deuxième se présente au staff.
+- Ses membres travaillent où ils veulent, et peuvent être plusieurs dans la même entreprise. Elle reste ouverte aux autres joueurs : on n'embauche pas uniquement dans son groupe.
+- Une entreprise peut avoir ses secrets. L'argent sale qui passe par une caisse se joue, laisse des traces, et l'IRS comme la police peuvent remonter la piste. En faire une vraie couverture pour un groupe demande l'accord du staff.
+# Faire vivre la ville
+Rien d'imposé ici : pas de quota, pas de calendrier à remplir. On encourage simplement chaque entreprise à proposer quelque chose de temps en temps. Une fois par mois, c'est déjà très bien.
+- Restaurants et vignoble : une carte spéciale, une dégustation, un repas ouvert à tous.
+- Bars et boîte de nuit : une soirée à thème, un concert, un tournoi de billard ou de fléchettes.
+- Garages et concession : un rassemblement, une exposition, des essais.
+- Weazel News : des articles et des reportages sur ce qui se passe en ville.
+- Services publics : une journée portes ouvertes, une formation, une démonstration.
+Le staff peut vous aider pour une annonce, un lieu ou du décor. Demandez-le par ticket.
+# Travailler
+- Deux emplois au plus par personnage, et un seul poste de patron ou de copatron.
+- Un policier, un shérif, un secouriste, un pompier ou un agent du gouvernement ne dirige pas d'entreprise. Il peut avoir un second métier s'il n'y a pas de conflit entre les deux : un bar ou un restaurant, oui ; l'armurerie, non.
+- Quand les deux vous appellent en même temps, le service public passe avant.
+# L'armurerie
+- Une arme, des balles ou un gilet achetés à l'armurerie servent à un usage légal : se défendre, s'entraîner, chasser.
+- Ils peuvent changer de mains dans une vraie scène de vol. Un vol arrangé d'avance entre amis, en jeu ou hors jeu, est interdit.
+- Braquer l'armurerie demande un dossier accepté par le staff.
+# Véhicules
+- Une voiture se répare, mais elle ne ressuscite pas chaque soir. Si la même finit sans arrêt en miettes, les mécaniciens peuvent le signaler. Le staff prévient d'abord ; si ça continue, il peut la déclarer épave pour de bon.
+- Un véhicule de la boutique déclaré épave est rendu, sans ses modifications : elles se refont en jeu.
+- Un véhicule de la boutique ne se vend pas et ne s'échange pas. Il se donne, à condition de ne rien recevoir en retour.
+# Les secours
+- Le SAMS soigne d'abord, et emmène à l'hôpital quand c'est nécessaire. Une petite blessure peut se traiter sur place.
+- Laissez-les travailler. Vous pouvez leur demander de commencer par quelqu'un, pas de repartir tant qu'il reste des blessés. Ce sont eux qui décident quand quitter les lieux.
+- On ne prend jamais en otage un secouriste ou un pompier en service.
+- Une fois relevé, vous ne retournez pas vous battre : cette scène est finie pour vous. Pour la suite, voir l'article 3.2.
+# La police sur la route
+- La manœuvre PIT, qui consiste à pousser l'arrière d'un véhicule pour le faire pivoter, sert à finir une poursuite, pas à la commencer.
+- Elle se fait à vitesse raisonnable, sous les 100 km/h, quand la poursuite s'éternise ou devient dangereuse pour les autres.
+- Avant, il y a les sommations, le barrage et la patience. Une poursuite est une scène à deux : laissez aussi au conducteur une chance de jouer.
+# Agents corrompus et changement de camp
+- Un agent peut mal tourner. C'est une belle histoire à écrire, et elle se prépare : présentez votre idée au staff, avec ce que votre personnage fera et ses limites. Un refus n'est pas une punition, il protège l'équilibre entre les deux camps.
+- Un corrompu prend des risques. Il ne livre pas tout ce qu'il sait et ne couvre pas tout le monde.
+- Quitter la police, les secours, le gouvernement ou un cabinet d'avocat pour passer dans l'illégal est possible, avec une vraie raison dans votre histoire et une semaine de vie civile entre les deux.
+- Ce que vous avez appris en service ne devient pas une arme : n'en abusez pas. Et attendez-vous à ce que certains se méfient de vous.
+# Dynasty 8
+- L'agence travaille pour toute la ville. En service, ses agents ne prennent pas parti et ne racontent pas qui habite où.
+- Un agent immobilier ne fait pas partie d'un groupe illégal.
+# Matériel des services
+- Prendre une tenue ou un véhicule de service demande une scène préparée avec le staff : voir l'article 4.4.
+- Dans une scène de ce genre, on peut repartir avec du petit matériel. Les armes lourdes, fusil à balles de défense compris, restent aux services.
+# Enquêtes, points de vente et laboratoires
+- La police peut faire fermer un point de vente illégal au bout d'une vraie enquête, jouée et montrée au staff.
+- Pour perquisitionner un laboratoire, il faut un dossier accepté par le staff, avec au moins :
+-- la position du laboratoire ;
+-- plusieurs personnes identifiées qui y entrent ou en sortent ;
+-- des preuves matérielles : matières premières, drogue produite, photos ;
+-- une enquête qui se tient : horaires, véhicules, habitudes.
+- Une photo ou un enregistrement ne compte que si l'appareil s'est vu en scène : téléphone, appareil photo ou caméra à la main.
+- Il manque une pièce ? Le dossier revient avec ce qu'il faut compléter. Une perquisition sans dossier, elle, est annulée.

@@ -3,7 +3,7 @@ VICE HORIZON est un serveur FiveM 100 % français de jeu de rôle sérieux. Ici,
 Ce règlement existe pour que chacun vive de bonnes scènes. Il s'applique à tous, staff compris, en jeu comme sur le Discord. Se connecter au serveur, c'est l'accepter. Ne pas l'avoir lu n'excuse rien.
 ! Est-ce que ça sert le roleplay de tout le monde, ou seulement le mien ?
 Quand une situation n'est pas prévue par ce règlement, c'est la seule question qui compte. Le staff tranche dans cet esprit.
-Les règles de l'illégal ont leur page : onglet Illégal, en haut.
+Le légal, l'illégal et la mort d'un personnage ont chacun leur page : les onglets, en haut.
 # Accès au serveur et communauté
 ## 1.1 Entrer en ville
 L'entrée passe par notre Discord. Dans le salon « devenir-citoyen », lisez le règlement puis acceptez-le : le rôle Citoyen arrive tout de suite, et il ouvre le serveur. Accepter le règlement, c'est s'engager à le respecter.
@@ -58,9 +58,7 @@ Réanimé sur place par les secours, il peut garder des souvenirs flous (une sil
 ## 3.3 Blessures
 Une blessure se joue : on boite, on souffre, on consulte. Une fracture non soignée empêche de courir pendant une dizaine de minutes. Reprendre une course-poursuite au pas de charge juste après avoir été relevé est du PowerGaming.
 ## 3.4 Mort définitive (CK)
-Comme chaque joueur n'a qu'un personnage, sa mort définitive est une décision lourde. Elle n'a lieu que :
-- à la demande du joueur, pour son propre personnage ;
-- ou à la demande d'un autre joueur, argumentée par ticket (scènes, preuves) et validée par un administrateur.
+Comme chaque joueur n'a qu'un personnage, sa mort définitive est une décision lourde. Elle demande toujours l'accord du staff. Qui peut la demander, avec quel dossier, et comment repartir de zéro : onglet Morts RP et wipe.
 L'écran de coma et la housse mortuaire posée par les secours ne valent jamais mort définitive : pour le règlement, c'est un coma, avec l'oubli de l'article 3.2.
 Un personnage mort définitivement ne revient pas. Le staff retire l'ancien personnage ; le joueur en crée un nouveau, qui repart de zéro, sans lien ni souvenir.
 # Zones protégées
