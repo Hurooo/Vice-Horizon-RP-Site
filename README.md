@@ -11,6 +11,8 @@ Accueil, règlement, boutique et mentions légales. HTML, CSS et JavaScript simp
 - **Discord, connexion** : `reglages.json`. Une ligne vide cache ce qui va avec.
 - **Mentions légales, conditions, confidentialité, cookies** : le dossier `legal/`. `# Titre`, `- ` pour une liste.
 
+- **Cinématique d'ouverture** : `ouverture.js`, une fois par visite. Elle se passe d'un clic et ne se joue pas si le visiteur a demandé moins d'animations.
+
 Chaque push sur `main` publie le site.
 
 ## Vercel

@@ -25,6 +25,9 @@ nav{display:flex;gap:6px;margin-right:auto}
 nav a{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500}
 nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 
+/* La cinématique d'ouverture (ouverture.js). Sans JavaScript, elle n'existe pas. */
+#ouverture{display:none}.ouvre #ouverture{display:block;position:fixed;inset:0;z-index:15;width:100%;height:100%;background:#0e0b10;transition:opacity .4s}.ouvert #ouverture{opacity:0;pointer-events:none}
+
 .tete{position:relative;height:min(calc(100vh - 84px),1300px);min-height:600px;overflow:hidden;background:var(--fond)}
 .tete .large{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:end;justify-content:space-between;gap:32px;padding-bottom:36px}
 .tete>img,.tete video,.tete canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%}
@@ -159,6 +162,7 @@ nav a,.onglets a,.regles aside a,footer a{transition:background .2s,color .2s}
  @keyframes approche{from{transform:scale(1.12)}}
  .tete h1,.tete p,.tete .actions,.ombre .large>*{animation:monte .8s cubic-bezier(.2,.7,.2,1) both}
  .tete p,.ombre .large>div{animation-delay:.12s}.tete .actions{animation-delay:.24s}
+ .ouvre:not(.ouvert) :is(header,.tete .large){visibility:hidden}.ouvre:not(.ouvert) .tete .large *{animation:none}.ouvert header{animation:arrive .8s both}@keyframes arrive{from{opacity:0}}
  .ombre .scene{animation:approche 9s ease-out both}
  .btn:hover{transform:translateY(-2px)}.rose:hover{box-shadow:0 8px 28px #ff2e9366}.sombre .rose:hover{box-shadow:0 8px 28px #ffffff33}
  .packs article,.rayons svg,header img{transition:transform .25s,border-color .25s}

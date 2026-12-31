@@ -6,7 +6,7 @@ const gl = toile && !matchMedia('(prefers-reduced-motion:reduce)').matches && to
 
 const SOMMET = 'attribute vec2 a;varying vec2 p;void main(){p=a*.5+.5;p.y=1.-p.y;gl_Position=vec4(a,0.,1.);}';
 const COULEUR = `precision highp float;
-varying vec2 p;uniform sampler2D film,mots;uniform vec4 cadre;uniform float t;uniform vec2 souris;
+varying vec2 p;uniform sampler2D film,mots;uniform vec4 cadre;uniform float t,feu;uniform vec2 souris;
 const vec3 ROSE=vec3(1.,.16,.56),CYAN=vec3(.1,.88,1.);
 vec3 image(vec2 u){u=clamp(u,.001,.999);return texture2D(film,vec2(u.x,min(u.y*.66667,.6655))).rgb;}
 float auto_(vec2 u){u=clamp(u,.002,.998);return texture2D(film,vec2(u.x*.5,.66667+u.y*.33333)).r;}
@@ -27,21 +27,22 @@ vec3 anneau(vec2 q,float sens){
  float g=atan(z.x,-z.z*-sens);
  // Vers les bords, la lettre se présente de profil : on calcule sa finesse à la main, sans couture.
  return texture2D(mots,vec2(g*3./6.28318-sens*t*.075,y)).rgb*mix(.55,1.,smoothstep(0.,.25,abs(z.z)/R));}
-float saute(float n){return .9+.1*sin(t*47.+n)*step(.86,bruit(vec2(t*2.3,n)));}
+// L'anneau s'allume en grésillant une fois l'ouverture finie.
+float saute(float n){float x=feu*2.2-n*.12;return (x<=0.?0.:x<.8?step(.5,h(vec2(floor(x*15.),n))):1.)*(.9+.1*sin(t*47.+n)*step(.86,bruit(vec2(t*2.3,n))));}
 void main(){
  vec2 u=cadre.xy+p*cadre.zw;vec2 q=vec2((u.x-.42)*1.7778,u.y)+souris*vec2(.012,.006);
  float m=smoothstep(.28,.82,auto_(u)),f=halo(u);
  vec3 brut=image(u),c=nuit(brut,u.y);
  // Derrière la voiture
  vec3 a=anneau(q,1.);float s=saute(1.);
- c=mix(c,vec3(1.,.93,.97),a.r*.97*s);c+=ROSE*(a.b*1.25*s)*(1.-a.r)+ROSE*a.g*.25;
+ c=mix(c,vec3(1.,.93,.97),a.r*.97*s);c+=ROSE*(a.b*1.25*s)*(1.-a.r)+ROSE*a.g*.25*s;
  // Son reflet sur le sol mouillé
  float sol=smoothstep(.58,.68,u.y);vec2 z=vec2(q.x+(bruit(vec2(q.x*26.,u.y*70.-t))-.5)*.03,1.34-u.y+(bruit(vec2(q.x*9.,u.y*40.+t*.6))-.5)*.05);
  float e=.008+.05*max(0.,u.y-.66);vec3 re=(anneau(z,-1.)+anneau(z+vec2(e),-1.)+anneau(z-vec2(e,-e),-1.))*.333,rf=anneau(vec2(z.x,z.y-.22),1.);
- float gris=.45+.75*bruit(vec2(q.x*7.,u.y*22.));c+=(CYAN*(re.g*.35+re.b*.3)+ROSE*rf.b*.3)*gris*sol*(1.-smoothstep(.72,1.,u.y));
+ float gris=.45+.75*bruit(vec2(q.x*7.,u.y*22.));c+=(CYAN*(re.g*.35+re.b*.3)+ROSE*rf.b*.3)*gris*feu*sol*(1.-smoothstep(.72,1.,u.y));
  // La voiture, avec le néon qui accroche ses bords
  vec3 car=brut*vec3(1.04,.95,1.03);car=mix(car,car*car*1.25+.02,.35);
- float bord=m*(1.-smoothstep(.45,.98,f));car+=ROSE*bord*.75*smoothstep(.62,.12,u.y)+CYAN*bord*.45*smoothstep(.36,.62,u.y);
+ float bord=m*(1.-smoothstep(.45,.98,f));car+=feu*ROSE*bord*.75*smoothstep(.62,.12,u.y)+feu*CYAN*bord*.45*smoothstep(.36,.62,u.y);
  car+=ROSE*.07*(1.-smoothstep(.1,.5,u.y));
  c=mix(c,car,m);
  // Un peu de fumée, au ras des deux roues
@@ -80,11 +81,11 @@ function lancer() {
     gl.useProgram(programme);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(gl.getAttribLocation(programme, 'a')); gl.vertexAttribPointer(gl.getAttribLocation(programme, 'a'), 2, gl.FLOAT, false, 0, 0);
-    const u = n => gl.getUniformLocation(programme, n), [film, mots, cadre, temps, souris] = ['film', 'mots', 'cadre', 't', 'souris'].map(u);
+    const u = n => gl.getUniformLocation(programme, n), [film, mots, cadre, temps, souris] = ['film', 'mots', 'cadre', 't', 'souris'].map(u), braise = u('feu');
     const texture = (n, bord, filtre) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, bord); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filtre); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); };
     texture(1, gl.REPEAT, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, lettres());
     texture(0, gl.CLAMP_TO_EDGE, gl.LINEAR); gl.uniform1i(film, 0); gl.uniform1i(mots, 1);
-    let qualite = 1, lent = 0, avant = 0, visible = true, sx = 0, sy = 0, cx = 0, cy = 0;
+    let feu = 0, qualite = 1, lent = 0, avant = 0, visible = true, sx = 0, sy = 0, cx = 0, cy = 0;
     const tailler = () => {
         const w = toile.clientWidth, h = toile.clientHeight, e = Math.min(devicePixelRatio, 2560 / w) * qualite;
         toile.width = Math.round(w * e); toile.height = Math.round(h * e); gl.viewport(0, 0, toile.width, toile.height);
@@ -104,11 +105,12 @@ function lancer() {
         if (avant) { lent = lent * .95 + Math.min(ms - avant, 90) * .05; if (window.TEMPS === undefined && lent > 24 && qualite > .45) { qualite *= .8; lent = 12; tailler(); }
             // Vraiment trop lent : l'image fixe.
             else if (qualite <= .45 && lent > 45) { arret = true; video.pause(); toile.classList.remove('pret'); return; } }
+        const racine = document.documentElement.classList; if (!racine.contains('ouvre') || racine.contains('ouvert')) feu = Math.min(1, feu + (avant ? Math.min(ms - avant, 90) : 16) / 1500);
         avant = ms;
         cx += (sx - cx) * .05; cy += (sy - cy) * .05;
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
-        gl.uniform1f(temps, (window.TEMPS ?? ms / 1000) % 3600); gl.uniform2f(souris, cx, cy);
-        gl.drawArrays(gl.TRIANGLES, 0, 3); toile.classList.add('pret');
+        gl.uniform1f(braise, feu); gl.uniform1f(temps, (window.TEMPS ?? ms / 1000) % 3600); gl.uniform2f(souris, cx, cy);
+        gl.drawArrays(gl.TRIANGLES, 0, 3); if (!toile.classList.contains('pret')) { toile.classList.add('pret'); const r = document.documentElement; if (!r.classList.contains('ouvre') || r.dataset.trou) feu = 1; }
     };
     requestAnimationFrame(image);
 }
