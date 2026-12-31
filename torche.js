@@ -15,15 +15,17 @@ if (!vue && !location.hash && !matchMedia('(prefers-reduced-motion:reduce)').mat
             const r = Math.max(120, Math.min(w, h) * .24), scene = milieu('.ombre', w < 820 ? .62 : .8, w < 820 ? .55 : .5), titre = milieu('.ombre h1'), logo = milieu('.ombre .large img');
             etapes = [[0, w * 1.1, -r, r], [.55, ...scene, r], [1.05, scene[0] - r * .12, scene[1] + r * .08, r * 1.1], [1.6, ...titre, r * 1.15], [2.1, ...logo, r * 1.35], [2.6, ...logo, r * 1.45]];
         };
-        const finir = () => { if (fini) return; fini = true; try { sessionStorage.torche = '1'; } catch { /* tant pis */ } racine.classList.remove('torche', 'avant'); toile.remove(); removeEventListener('resize', tailler); for (const n of gestes) removeEventListener(n, finir); };
+        const finir = () => { if (fini) return; fini = true; try { sessionStorage.torche = '1'; } catch { /* tant pis */ } racine.classList.remove('torche', 'avant'); delete window.LAMPE; toile.remove(); removeEventListener('resize', tailler); for (const n of gestes) removeEventListener(n, finir); };
         const image = ms => {
             if (fini) return; const t = window.TORCHE ?? (ms - debut) / 1000; if (t > 3.2) return finir();
-            const i = Math.max(1, etapes.findIndex(e => e[0] > t)), a = etapes[(i || 1) - 1], b = t >= 2.6 ? etapes[5] : etapes[i], k = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0] || 1))), d = k * k * (3 - 2 * k);
-            racine.classList.toggle('avant', t < 1.1);          // le visage d'abord, le titre ensuite
-            // La main tremble un peu.
-            const lx = a[1] + (b[1] - a[1]) * d + Math.sin(t * 9) * 5, ly = a[2] + (b[2] - a[2]) * d + Math.cos(t * 7.3) * 5, r = a[3] + (b[3] - a[3]) * d;
+            racine.classList.toggle('avant', t < 1.15);          // le visage d'abord, le titre ensuite
+            // Une courbe qui passe par toutes les étapes sans jamais s'arrêter, et la main qui tremble un peu.
+            const n = etapes.length, j = Math.min(n - 2, Math.max(0, etapes.findLastIndex(v => v[0] <= t))), E = m => etapes[Math.min(n - 1, Math.max(0, m))], q = Math.min(1, (t - E(j)[0]) / (E(j + 1)[0] - E(j)[0]));
+            const courbe = c => { const A = E(j - 1)[c], B = E(j)[c], C = E(j + 1)[c], D = E(j + 2)[c]; return .5 * (2 * B + (C - A) * q + (2 * A - 5 * B + 4 * C - D) * q * q + (3 * B - A - 3 * C + D) * q * q * q); };
+            const lx = courbe(1) + Math.sin(t * 7.1) * 4 + Math.sin(t * 17) * 1.5, ly = courbe(2) + Math.cos(t * 5.9) * 4 + Math.cos(t * 19) * 1.5, r = courbe(3);
+            window.LAMPE = [lx, ly, t < 2.35 ? 0 : Math.min(1, (t - 2.35) / .5)];
             // La lampe s'allume avec un raté ; à la fin, le plafonnier grésille deux fois puis tient.
-            const lampe = t < .12 ? 1 : t < .2 ? .15 : 1, noir = t < 2.35 ? 1 : t < 2.43 ? .35 : t < 2.58 ? .95 : t < 2.65 ? .25 : t < 2.78 ? .8 : Math.max(0, .45 * (1 - (t - 2.78) / .4));
+            const lampe = t < .12 ? 1 : t < .2 ? .15 : 1, noir = t < 2.4 ? 1 : Math.max(0, Math.min(1, 1 - (t - 2.4) / .75 + .28 * Math.sin((t - 2.4) * 34) * Math.exp(-(t - 2.4) * 4)));
             x.setTransform(1 / FINESSE, 0, 0, 1 / FINESSE, 0, 0); x.globalCompositeOperation = 'copy'; x.fillStyle = `rgba(0,0,0,${.985 * noir})`; x.fillRect(0, 0, w, h);
             const trou = x.createRadialGradient(lx, ly, 0, lx, ly, r * 1.5); trou.addColorStop(0, `rgba(0,0,0,${lampe})`); trou.addColorStop(.5, `rgba(0,0,0,${.93 * lampe})`); trou.addColorStop(.66, `rgba(0,0,0,${.45 * lampe})`); trou.addColorStop(1, 'rgba(0,0,0,0)');
             x.globalCompositeOperation = 'destination-out'; x.fillStyle = trou; x.fillRect(0, 0, w, h);

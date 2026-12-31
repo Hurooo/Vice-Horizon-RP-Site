@@ -28,16 +28,21 @@ vec3 anneau(vec2 q,float sens){
  // Vers les bords, la lettre se présente de profil : on calcule sa finesse à la main, sans couture.
  return texture2D(mots,vec2(g*3./6.28318-sens*t*.075,y)).rgb*mix(.55,1.,smoothstep(0.,.25,abs(z.z)/R));}
 // L'anneau s'allume en grésillant une fois l'ouverture finie.
-// Un faux contact : toutes les huit secondes, il s'éteint et se rallume.
-float panne(float n){float k=mod(t-n*.05,8.);return 1.-.94*(step(5.6,k)*step(k,5.68)+step(5.85,k)*step(k,6.45)+.6*step(6.6,k)*step(k,6.68));}
+// Le faux contact, sur toute la boucle : de petites baisses au hasard, et une vraie panne toutes les cinq secondes.
+float panne(float n){float k=mod(t-n*.04,5.),b=floor(t*2.5);return (1.-.94*(step(3.3,k)*step(k,3.38)+step(3.6,k)*step(k,4.15)))*(1.-.6*step(.62,h(vec2(b,n)))*step(fract(t*2.5),.2));}
+// L'image se déchire : des tranches glissent sur le côté, une secousse sur deux environ.
+float secousse(){return step(.42,h(vec2(floor(t*1.7),7.)))*step(fract(t*1.7),.38);}
+vec2 tranche(vec2 q){float v=floor(t*16.),b=floor(q.y*19.+h(vec2(v,1.))*5.);return q+vec2((h(vec2(b,v))-.5)*.2*step(.45,h(vec2(b,v+3.))),0.)*secousse();}
+// Le fantôme rose et cyan, décalé, pendant les secousses.
+vec3 fantome(vec2 q,float sens){if(secousse()<.5)return vec3(0.);vec3 g=anneau(q+vec2(.022,0.),sens),d=anneau(q-vec2(.022,0.),sens);return (ROSE*(g.g+g.r*.35)+CYAN*(d.g+d.r*.35))*.8;}
 float saute(float n){float x=feu*2.2-n*.12;return (x<=0.?0.:x<.8?step(.5,h(vec2(floor(x*15.),n))):1.)*(.9+.1*sin(t*47.+n)*step(.86,bruit(vec2(t*2.3,n))))*panne(n);}
 void main(){
  vec2 u=cadre.xy+p*cadre.zw;vec2 q=vec2((u.x-.42)*1.7778,u.y)+souris*vec2(.012,.006);
  float m=smoothstep(.28,.82,auto_(u)),f=halo(u);
  vec3 brut=image(u),c=nuit(brut,u.y);
  // Derrière la voiture
- vec3 a=anneau(q,1.);float s=saute(1.);
- c=mix(c,vec3(1.,.93,.97),a.r*.97*s);c+=ROSE*(a.b*1.25*s)*(1.-a.r)+ROSE*a.g*.25*s;
+ vec2 qg=tranche(q);vec3 a=anneau(qg,1.);float s=saute(1.);
+ c=mix(c,vec3(1.,.93,.97),a.r*.97*s);c+=ROSE*(a.b*1.25*s)*(1.-a.r)+ROSE*a.g*.25*s+fantome(qg,1.)*s;
  // Son reflet sur le sol mouillé
  float sol=smoothstep(.58,.68,u.y);vec2 z=vec2(q.x+(bruit(vec2(q.x*26.,u.y*70.-t))-.5)*.03,1.34-u.y+(bruit(vec2(q.x*9.,u.y*40.+t*.6))-.5)*.05);
  float e=.008+.05*max(0.,u.y-.66);vec3 re=(anneau(z,-1.)+anneau(z+vec2(e),-1.)+anneau(z-vec2(e,-e),-1.))*.333,rf=anneau(vec2(z.x,z.y-.22),1.);
@@ -53,7 +58,7 @@ void main(){
  float fv=smoothstep(.34,.8,n2)*(exp(-dot(r1,r1)*22.)+.7*exp(-dot(r2,r2)*26.));
  c=mix(c,mix(vec3(1.,.66,.84),vec3(.66,.82,1.),smoothstep(0.,.5,q.x)),clamp(fv*.95,0.,.8));
  // Devant la voiture : le tube cyan
- vec3 d=anneau(q,-1.);float s2=saute(5.);
+ vec3 d=anneau(qg,-1.);float s2=saute(5.);c+=fantome(qg,-1.)*s2*.7;
  c*=1.-d.b*.3-d.r*.12;c+=CYAN*d.b*mix(.8,.42,d.r)*s2;c=mix(c,vec3(.9,1.,1.),clamp(d.g*1.15,0.,1.)*s2);
  c=mix(c,vec3(.72,.5,.95),fv*.28*d.g);
  // Un voile en bas, pour le texte de la page

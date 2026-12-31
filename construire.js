@@ -90,7 +90,7 @@ ${corps}
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : ''}
+<script src="${marque('site.js')}"></script>${url === '/' ? ['tete.js', 'ville.js', 'scenes.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : url === '/reglement/illegal/' ? `<script src="${marque('illegal.js')}"></script>` : ''}
 </body></html>
 `
   const f = path.join(sortie, url.endsWith('/') ? `${url}index.html` : url)
@@ -101,7 +101,7 @@ ${corps}
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js', 'torche.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js', 'torche.js', 'illegal.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
   ['mapping', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],
@@ -166,7 +166,7 @@ function illegal() {
 }
 const [INTRO, ...I] = illegal()
 page('/reglement/illegal/', "Règlement illégal, Vice Horizon RP", "Braquages, gangs, laboratoires, conflits : les règles de l'illégal sur Vice Horizon RP.", `<main>
-<section class="ombre"><img class="scene" src="${marque('img/illegal.jpg')}" alt=""><div class="large"><img src="${marque('img/logo-illegal.webp')}" alt="" width="440" height="302"><div><h1>Règlement illégal</h1><p>RP is RP.</p></div></div></section>
+<section class="ombre"><img class="scene" src="${marque('img/illegal.jpg')}" alt=""><canvas id="nuit" aria-hidden="true"></canvas><div class="large"><img src="${marque('img/logo-illegal.webp')}" alt="" width="440" height="302"><div><h1>Règlement illégal</h1><p>RP is RP.</p></div></div></section>
 <div class="large page">${ongletsRegles('/reglement/illegal/')}<div class="intro">${INTRO.html}</div>
 <div class="regles"><aside>${I.map((x, i) => `<a href="#c${i}">${e(x.nom)}</a>`).join('')}</aside>
 <div>${I.map((x, i) => `<section id="c${i}"><h2>${e(x.nom)}</h2>${x.html}</section>`).join('')}</div></div></div>
