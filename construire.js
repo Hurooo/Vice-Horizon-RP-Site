@@ -61,6 +61,9 @@ const LEGAL = [['/mentions-legales/', 'Mentions légales'], ['/conditions/', "Co
 const lien = ([u, n], ici) => `<a href="${u}"${u === ici || (u !== '/' && ici?.startsWith(u)) ? ' aria-current="page"' : ''}>${n}</a>`
 const discord = (texte, classe) => C.discord ? `<a class="${classe}" href="${e(C.discord)}" rel="noopener">${texte}</a>` : ''
 
+// Les entrées animées, chargées avant l'affichage de la page.
+const OUVERTURES = { '/': 'ouverture.js', '/reglement/illegal/': 'torche.js' }
+
 function page(url, titre, texte, corps, sombre) {
   const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
@@ -72,10 +75,10 @@ function page(url, titre, texte, corps, sombre) {
 <meta property="og:type" content="website"><meta property="og:image" content="${e(C.site)}/img/neon.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${marque('img/icone.png')}"><link rel="apple-touch-icon" href="${marque('img/icone.png')}">
 <link rel="preload" href="/police/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${marque('style.css')}">${url === '/' ? `
-<script src="${marque('ouverture.js')}"></script>` : ''}
+<link rel="stylesheet" href="${marque('style.css')}">${OUVERTURES[url] ? `
+<script src="${marque(OUVERTURES[url])}"></script>` : ''}
 </head><body${sombre ? ' class="sombre"' : ''}>
-${url === '/' ? `<canvas id="ouverture" aria-hidden="true" data-logo="${marque('img/logo-grand.webp')}"></canvas>` : ''}<header><div class="large">
+${url === '/' ? `<canvas id="ouverture" aria-hidden="true" data-logo="${marque('img/logo-grand.webp')}"></canvas>` : ''}${url === '/reglement/illegal/' ? '<canvas id="torche" aria-hidden="true"></canvas>' : ''}<header><div class="large">
  <a href="/" aria-label="Accueil"><img src="${marque(sombre ? 'img/logo-illegal.webp' : 'img/logo.png')}" alt="Vice Horizon" width="74" height="52"></a>
  <nav>${MENU.map(l => lien(l, url)).join('')}</nav>
  ${discord('Discord', 'btn rose')}
@@ -98,7 +101,7 @@ ${corps}
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'scenes.js', 'ouverture.js', 'torche.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 const PLANS = [
   ['mapping', 'Mapping et imports', 'Des dizaines de lieux ajoutés à la carte et de véhicules importés, à conduire et à préparer en atelier.', '#33186e'],

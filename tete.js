@@ -28,7 +28,9 @@ vec3 anneau(vec2 q,float sens){
  // Vers les bords, la lettre se présente de profil : on calcule sa finesse à la main, sans couture.
  return texture2D(mots,vec2(g*3./6.28318-sens*t*.075,y)).rgb*mix(.55,1.,smoothstep(0.,.25,abs(z.z)/R));}
 // L'anneau s'allume en grésillant une fois l'ouverture finie.
-float saute(float n){float x=feu*2.2-n*.12;return (x<=0.?0.:x<.8?step(.5,h(vec2(floor(x*15.),n))):1.)*(.9+.1*sin(t*47.+n)*step(.86,bruit(vec2(t*2.3,n))));}
+// Un faux contact : toutes les huit secondes, il s'éteint et se rallume.
+float panne(float n){float k=mod(t-n*.05,8.);return 1.-.94*(step(5.6,k)*step(k,5.68)+step(5.85,k)*step(k,6.45)+.6*step(6.6,k)*step(k,6.68));}
+float saute(float n){float x=feu*2.2-n*.12;return (x<=0.?0.:x<.8?step(.5,h(vec2(floor(x*15.),n))):1.)*(.9+.1*sin(t*47.+n)*step(.86,bruit(vec2(t*2.3,n))))*panne(n);}
 void main(){
  vec2 u=cadre.xy+p*cadre.zw;vec2 q=vec2((u.x-.42)*1.7778,u.y)+souris*vec2(.012,.006);
  float m=smoothstep(.28,.82,auto_(u)),f=halo(u);
@@ -39,10 +41,10 @@ void main(){
  // Son reflet sur le sol mouillé
  float sol=smoothstep(.58,.68,u.y);vec2 z=vec2(q.x+(bruit(vec2(q.x*26.,u.y*70.-t))-.5)*.03,1.34-u.y+(bruit(vec2(q.x*9.,u.y*40.+t*.6))-.5)*.05);
  float e=.008+.05*max(0.,u.y-.66);vec3 re=(anneau(z,-1.)+anneau(z+vec2(e),-1.)+anneau(z-vec2(e,-e),-1.))*.333,rf=anneau(vec2(z.x,z.y-.22),1.);
- float gris=.45+.75*bruit(vec2(q.x*7.,u.y*22.));c+=(CYAN*(re.g*.35+re.b*.3)+ROSE*rf.b*.3)*gris*feu*sol*(1.-smoothstep(.72,1.,u.y));
+ float gris=.45+.75*bruit(vec2(q.x*7.,u.y*22.));c+=(CYAN*(re.g*.35+re.b*.3)+ROSE*rf.b*.3)*gris*s*sol*(1.-smoothstep(.72,1.,u.y));
  // La voiture, avec le néon qui accroche ses bords
  vec3 car=brut*vec3(1.04,.95,1.03);car=mix(car,car*car*1.25+.02,.35);
- float bord=m*(1.-smoothstep(.45,.98,f));car+=feu*ROSE*bord*.75*smoothstep(.62,.12,u.y)+feu*CYAN*bord*.45*smoothstep(.36,.62,u.y);
+ float bord=m*(1.-smoothstep(.45,.98,f));car+=s*ROSE*bord*.75*smoothstep(.62,.12,u.y)+s*CYAN*bord*.45*smoothstep(.36,.62,u.y);
  car+=ROSE*.07*(1.-smoothstep(.1,.5,u.y));
  c=mix(c,car,m);
  // Un peu de fumée, au ras des deux roues
