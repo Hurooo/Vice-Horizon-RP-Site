@@ -30,7 +30,7 @@ vec3 anneau(vec2 q,float sens){
 float saute(float n){return .9+.1*sin(t*47.+n)*step(.86,bruit(vec2(t*2.3,n)));}
 void main(){
  vec2 u=cadre.xy+p*cadre.zw;vec2 q=vec2((u.x-.42)*1.7778,u.y)+souris*vec2(.012,.006);
- float m=smoothstep(.12,.8,auto_(u)),f=halo(u);
+ float m=smoothstep(.28,.82,auto_(u)),f=halo(u);
  vec3 brut=image(u),c=nuit(brut,u.y);
  // Derrière la voiture
  vec3 a=anneau(q,1.);float s=saute(1.);
