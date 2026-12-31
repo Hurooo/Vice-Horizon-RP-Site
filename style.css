@@ -27,6 +27,9 @@ nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 
 /* La cinématique d'ouverture (ouverture.js). Sans JavaScript, elle n'existe pas. */
 #ouverture{display:none}.ouvre #ouverture{display:block;position:fixed;inset:0;z-index:15;width:100%;height:100%;background:#0e0b10;transition:opacity .4s}.ouvert #ouverture{opacity:0;pointer-events:none}
+/* Sur iPhone, la page continue sous la barre de Safari, là où le rideau des intros ne va pas : la suite attend la fin pour se montrer. */
+.tete~*,.ombre~.page,footer{transition:opacity .6s}.ouvre:not(.ouvert) :is(.tete~*,footer),.torche :is(.ombre~.page,footer){opacity:0}.torche body{background:#000}
+
 /* La lampe torche du règlement illégal (torche.js). */
 #torche{display:none}.torche #torche{display:block;position:fixed;inset:0;z-index:15;width:100%;height:100%;background:#000}
 #nuit{display:none}.vivant #nuit{display:block;position:absolute;inset:0;width:100%;height:100%}.ombre.vivant .scene,.ombre.vivant .large img{opacity:0;animation:none}.ombre.vivant::after{display:none}.ombre.vivant p{color:#d8d8d8}.torche .ombre:not(.vivant) .scene{opacity:1;filter:brightness(2)}.avant .ombre .large>*{visibility:hidden}
