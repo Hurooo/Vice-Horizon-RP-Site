@@ -14,9 +14,9 @@ L'entrée passe par notre Discord. Dans le salon « devenir-citoyen », lisez le
 - Être présent sur le Discord du serveur, avec le compte qui a accepté le règlement : votre accès en jeu dépend de votre rôle Discord, vérifié à chaque connexion. Lancez Discord avant FiveM. Quitter le Discord, ou en être banni, ferme l'accès au serveur. Les annonces, les tickets et les décisions du staff y passent.
 ## 1.3 Un joueur, un compte, un personnage
 Chaque joueur a un seul compte Discord, un seul compte Rockstar et un seul personnage. Seuls les administrateurs disposent d'emplacements supplémentaires, pour leurs essais : ces personnages ne jouent jamais de scène. Le multicompte, le prêt ou la revente de compte et le contournement d'un bannissement entraînent un bannissement définitif de tous les comptes concernés.
-## 1.4 Respect et contenus interdits
+## 1.4 Respect
 Les personnages peuvent se détester ; les joueurs, non. Insultes hors jeu, harcèlement, menaces, propos racistes, sexistes, homophobes ou discriminatoires, moqueries sur la vie réelle de quelqu'un : tolérance zéro, en jeu comme sur le Discord.
-Les sujets lourds (violences sexuelles, torture détaillée, mutilations, suicide mis en scène) sont interdits en scène, même avec l'accord des participants. Une scène intime se suggère (« /me referme la porte. »), elle ne se mime pas : les émotes à caractère sexuel sont interdites.
+Pour les scènes de torture, voir le règlement illégal.
 # L'univers de Vice Horizon
 Vice Horizon prend place dans un univers contemporain librement inspiré de Miami et de l'esthétique de Grand Theft Auto V.
 L'action se déroule en 2027, dans une société fictive où les institutions, les organisations, les entreprises et les citoyens évoluent au sein d'un monde vivant.
