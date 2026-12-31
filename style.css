@@ -27,7 +27,7 @@ nav a:hover{background:var(--carte)}nav a[aria-current]{background:var(--ligne)}
 
 .tete{position:relative;height:min(calc(100vh - 84px),1300px);min-height:600px;overflow:hidden;background:var(--fond)}
 .tete video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.tete::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e0b1000 40%,#0e0b10c7 80%,#0e0b10)}
+.tete::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e0b1000 58%,#0e0b10b0 84%,#0e0b10)}
 .tete .large{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:end;justify-content:space-between;gap:32px;padding-bottom:36px}
 .tete p{font-size:18px;margin:12px 0 24px;max-width:34ch}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
