@@ -41,9 +41,9 @@ const TOUCHES = [
 return `<main id="contenu">
 <section class="heros">
  <div class="ecran"><img src="${marque('img/heros.webp')}" alt="Une voiture part en glisse sur le port, à la tombée de la nuit" width="1920" height="1080" fetchpriority="high">
-  <video muted loop playsinline aria-hidden="true" tabindex="-1" data-grand="${marque('img/heros-grand.mp4')}" data-moyen="${marque('img/heros.mp4')}" data-petit="${marque('img/heros-petit.mp4')}"></video></div>
- <div class="large"><h1>Faites vivre quelqu'un.</h1>
-  <p>Vice Horizon est un serveur FiveM français de roleplay sérieux. Une ville d'aujourd'hui, un téléphone, un travail, et des ennuis.</p>
+  <video muted loop playsinline aria-hidden="true" tabindex="-1" data-moyen="${marque('img/anneau.mp4')}" data-petit="${marque('img/anneau-petit.mp4')}"></video><canvas id="neon" aria-hidden="true"></canvas></div>
+ <div class="large"><div><h1>Faites vivre quelqu'un.</h1>
+  <p>Vice Horizon est un serveur FiveM français de roleplay sérieux. Une ville d'aujourd'hui, un téléphone, un travail, et des ennuis.</p></div>
   <div class="actions"><a class="btn rose" href="#ville">Découvrir la ville</a>${discord('Rejoindre le Discord', 'btn verre')}${FILM ? '<button class="btn verre" id="voir">Bande-annonce</button>' : ''}</div></div>
  <button class="pause" id="pause" type="button" hidden>Arrêter la vidéo</button>
 </section>

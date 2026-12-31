@@ -93,7 +93,7 @@ ${accueil ? corps : corps.replace('<main', '<main id="contenu"')}
  <div><h2>Informations</h2>${LEGAL.map(l => lien(l)).join('')}</div>
  <div class="venir"><h2>Nous rejoindre</h2>${discord('Rejoindre le Discord', 'btn rose')}<a href="mailto:vicehorizonroleplay@gmail.com">vicehorizonroleplay@gmail.com</a></div>
  <p class="legal">Vice Horizon RP est un projet de joueurs. Il n'est ni approuvé, ni sponsorisé, ni endossé par Rockstar Games, Take-Two Interactive ou Cfx.re.</p></div></footer>
-<script src="${marque('site.js')}"></script>${accueil ? `<script src="${marque('ville.js')}"></script>` : ''}
+<script src="${marque('site.js')}"></script>${accueil ? ['tete.js', 'ville.js'].map(f => `<script src="${marque(f)}"></script>`).join('') : ''}
 </body></html>
 `
   if (url !== '/404.html') ADRESSES.push(C.site + url)
@@ -107,7 +107,7 @@ const ADRESSES = []
 // Les pages ---------------------------------------------------------------------------------
 
 fs.rmSync(sortie, { recursive: true, force: true })
-for (const f of ['img', 'police', 'style.css', 'site.js', 'ville.js', 'ouverture.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
+for (const f of ['img', 'police', 'style.css', 'site.js', 'tete.js', 'ville.js', 'ouverture.js']) fs.cpSync(ici(f), path.join(sortie, f), { recursive: true })
 
 // actualites.txt : « 25/12/2026 | Titre | Détail facultatif ».
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']

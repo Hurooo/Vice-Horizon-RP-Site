@@ -38,9 +38,8 @@ menu.addEventListener('click', e => { if (e.target.closest('a') && menu.matches(
 const heros = document.querySelector('.heros video'), bouton = $('pause');
 if (heros && !calme && !navigator.connection?.saveData) {
     let voulue = true;
-    const l = innerWidth * Math.min(devicePixelRatio, 2);
-    heros.src = innerWidth < 900 ? heros.dataset.petit : l > 2000 ? heros.dataset.grand : heros.dataset.moyen;
-    heros.addEventListener('playing', () => { heros.classList.add('pret'); bouton.hidden = false; }, { once: true });
+    // La vidéo porte aussi le détourage de la voiture : elle ne se montre jamais telle quelle, tete.js la dessine.
+    heros.src = innerWidth < 900 ? heros.dataset.petit : heros.dataset.moyen;
     new IntersectionObserver(x => { if (x.at(-1).isIntersecting && voulue) heros.play().catch(() => {}); else heros.pause(); }).observe(heros);
     bouton.onclick = () => { voulue = !voulue; if (voulue) heros.play(); else heros.pause(); bouton.textContent = voulue ? 'Arrêter la vidéo' : 'Relancer la vidéo'; };
 }
