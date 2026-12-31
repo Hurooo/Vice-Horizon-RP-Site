@@ -27,7 +27,31 @@ if (copier) copier.onclick = async () => {
     catch { getSelection().selectAllChildren($('cx')); copier.textContent = 'Sélectionné'; }
     setTimeout(() => copier.textContent = 'Copier', 1800);
 };
+const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Pas de vidéo qui tourne pour ceux qui ont demandé moins d'animations.
 const fond = document.querySelector('.tete video');
-if (fond && matchMedia('(prefers-reduced-motion:reduce)').matches) { fond.autoplay = false; fond.pause(); }
+if (fond && calme) { fond.autoplay = false; fond.pause(); }
+
+// Ce qui est plus bas que l'écran arrive en douceur quand on y descend. Sans JavaScript, tout est déjà visible.
+if (!calme && 'IntersectionObserver' in window) {
+    const voir = new IntersectionObserver(l => l.filter(x => x.isIntersecting).forEach((x, i) => {
+        voir.unobserve(x.target);
+        x.target.style.transitionDelay = `${Math.min(i, 5) * 90}ms`;
+        x.target.classList.remove('attend');
+        setTimeout(() => { x.target.classList.remove('vient'); x.target.style.transitionDelay = ''; }, 1300);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    const cibles = [...document.querySelectorAll('.ville h2, .plans figure, .entrer .large > div, .entrer li, .regles section, .bloc h2, .rayons li, .etapes li, footer .large > div')];
+    for (const x of cibles.filter(x => x.getBoundingClientRect().top > innerHeight)) { x.classList.add('vient', 'attend'); voir.observe(x); }
+}
+
+// Le chapitre qu'on lit est marqué dans le sommaire.
+const liens = [...document.querySelectorAll('.regles aside a')];
+if (liens.length) {
+    const sections = liens.map(a => $(a.hash.slice(1)));
+    const marquer = () => {
+        const n = Math.max(0, sections.findLastIndex(x => x.getBoundingClientRect().top < innerHeight * .3));
+        liens.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    addEventListener('scroll', marquer, { passive: true }); marquer();
+}
 }

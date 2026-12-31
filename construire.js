@@ -98,7 +98,7 @@ page('/', 'Vice Horizon RP, serveur FiveM français', 'Serveur FiveM français. 
   </div>
  </section>
  <section class="ville large"><h2>Ce qu'on peut y vivre</h2><div class="plans">${PLANS.map(p => `
-  <figure><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
+  <figure><div class="vue"><img src="/img/${p[0]}.jpg" alt="" width="1600" height="686" loading="lazy"></div><figcaption><h3>${p[1]}</h3><p>${p[2]}</p></figcaption></figure>`).join('')}
  </div></section>
  <section class="entrer" id="entrer"><div class="large">
   <div><h2>Entrer en ville</h2><p>Tout passe par notre Discord. Il faut GTA V sur PC et FiveM.</p>${discord('Ouvrir le Discord', 'btn') || '<p><strong>Le lien du Discord arrive bientôt.</strong></p>'}</div>
