@@ -2,12 +2,12 @@
 // mots : [texte, gauche, droite] dans la photo. monter : descend la photo pour laisser la place au mot au-dessus du sujet. y : haut et bas du mot. lampes : [x, y, taille, genre], genre 0 = phare, 1 = éclat de la couleur a, 2 = éclat de b.
 {
 const SCENES = {
-    mapping: { ratio: 1920 / 1020, mots: [['MAPPING', .03, .97]], monter: .22, tel: .08, y: [-.215, .175], a: [.62, .2, 1], b: [.1, .8, 1], nuit: [1, .94, 1.06], jour: 2.1, sat: 1, centre: .5, lampes: [[.376, .49, .3, 0], [.757, .232, .08, 0]] },
+    mapping: { ratio: 1920 / 1020, mots: [['MAPPING', .03, .97]], monter: .22, tel: .08, y: [-.3, .085], a: [.62, .2, 1], b: [.1, .8, 1], nuit: [1, .94, 1.06], jour: 2.1, sat: 1, centre: .5, lampes: [[.376, .49, .3, 0], [.757, .232, .08, 0]] },
     police: { mots: [['POL', .03, .445], ['ICE', .575, .97]], y: [-.055, .365], a: [.12, .42, 1], b: [1, .08, .16], nuit: [.4, .5, .92], jour: 1, sat: .22, centre: .505, rouge: 1, lampes: [[.965, .44, 1.5, 1], [.845, .437, 1.5, 2]] },
-    braquage: { mots: [['ILLÉGAL', .04, .965]], y: [-.03, .42], a: [1, .06, .12], b: [1, .3, .05], nuit: [.75, .42, .5], jour: .95, sat: .6, centre: .5, gresille: 1, lampes: [[.365, .5, .7, 0]] },
-    lowrider: { mots: [['CUSTOM', .03, .97]], y: [-.02, .46], a: [.05, .85, 1], b: [.6, .25, 1], nuit: [.38, .6, .95], jour: .72, sat: .35, centre: .5, lampes: [[.563, .255, .6, 0], [.768, .335, .5, 0]] },
+    braquage: { mots: [['ILLÉGAL', .04, .965]], tel: .42, y: [-.13, .31], a: [1, .06, .12], b: [1, .3, .05], nuit: [.75, .42, .5], jour: .95, sat: .6, centre: .5, gresille: 1, lampes: [[.365, .5, .7, 0]] },
+    lowrider: { mots: [['CUSTOM', .03, .97]], tel: .4, y: [-.17, .28], a: [.05, .85, 1], b: [.6, .25, 1], nuit: [.38, .6, .95], jour: .72, sat: .35, centre: .5, lampes: [[.563, .255, .6, 0], [.768, .335, .5, 0]] },
     cafe: { mots: [['COMMERCES', .03, .97]], monter: .24, y: [-.235, .135], a: [1, .42, .08], b: [1, .16, .56], nuit: [.55, .42, .82], jour: .6, sat: .5, centre: .47, enseigne: 1, lampes: [[.9, .3, .9, 1]] },
-    route: { mots: [['DÉSERT', .04, .96]], y: [-.04, .36], a: [1, .16, .56], b: [1, .5, .12], nuit: [.85, .45, .72], jour: .72, sat: .7, centre: .55, lampes: [[.5, .67, .8, 0], [.79, .7, .8, 0], [.205, .335, .22, 1], [.235, .335, .22, 2]] },
+    route: { mots: [['DÉSERT', .04, .96]], tel: .36, y: [-.1, .29], a: [1, .16, .56], b: [1, .5, .12], nuit: [.85, .45, .72], jour: .72, sat: .7, centre: .55, lampes: [[.5, .67, .8, 0], [.79, .7, .8, 0], [.205, .335, .22, 1], [.235, .335, .22, 2]] },
 };
 const ville = document.getElementById('vivre'), toile = document.getElementById('scenes');
 const gl = toile && !matchMedia('(prefers-reduced-motion:reduce)').matches && toile.getContext('webgl', { alpha: false, antialias: false });
@@ -56,7 +56,7 @@ if (gl && ville.classList.contains('vitrine')) (async () => {
     const tailler = () => {
         const w = toile.clientWidth, h = toile.clientHeight, e = Math.min(devicePixelRatio, 1.5) * qualite, r = w / h / (s?.ratio || 1600 / 686), haut = r < .5;
         toile.width = Math.round(w * e); toile.height = Math.round(h * e); gl.viewport(0, 0, toile.width, toile.height); if (!s) return;
-        const lx = haut ? .5 : Math.min(1, r), ly = lx / r, mot = (s.tel ?? s.y[1]) - .02 - ly * .28, x0 = Math.max(0, Math.min(1 - lx, s.centre - lx / 2)); gl.uniform4f(u.cadre, x0, haut ? Math.min(1.45 - ly, mot - ly * .06) : 1 - ly - (s.monter || 0), lx, ly);
+        const lx = haut ? .5 : Math.min(1, r), ly = lx / r, mot = (s.tel ?? s.y[1]) - .02 - ly * .28, x0 = Math.max(0, Math.min(1 - lx, s.centre - lx / 2)); gl.uniform4f(u.cadre, x0, haut ? Math.min(1.45 - ly, mot - ly * .06) : Math.min(1 - ly - (s.monter || 0), s.y[0] - ly * .03), lx, ly);
         // Téléphone : le mot prend la largeur de l'écran, au-dessus du sujet (tel : son bas dans la photo), et la photo descend pour qu'il tienne en entier.
         const [y1, y2] = s.y; if (haut) gl.uniform4f(u.place, x0 + lx * .01, mot, lx * .98, ly * .28); else gl.uniform4f(u.place, r < 1 ? x0 + lx * .005 : 0, y1, r < 1 ? lx * .99 : 1, y2 - y1);
     };
