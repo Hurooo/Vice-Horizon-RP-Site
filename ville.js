@@ -77,7 +77,7 @@ async function lancer() {
     };
     tailler(); addEventListener('resize', tailler);
     addEventListener('pointermove', e => { sx = e.clientX / innerWidth * 2 - 1; sy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-    new IntersectionObserver(l => visible = l[0].isIntersecting).observe(toile);
+    new IntersectionObserver(l => visible = l.at(-1).isIntersecting).observe(toile);
     const image = ms => {
         requestAnimationFrame(image);
         if (!visible || document.hidden) { avant = 0; return; }

@@ -54,7 +54,7 @@ if (ville) {
     if (!calme) ville.addEventListener('pointermove', e => {
         ville.style.setProperty('--x', (e.clientX / innerWidth - .5) * 2); ville.style.setProperty('--y', ((e.clientY - ville.getBoundingClientRect().top) / ville.offsetHeight - .5) * 2);
     });
-    if ('IntersectionObserver' in window) new IntersectionObserver(l => visible = l[0].isIntersecting, { threshold: .5 }).observe(ville);
+    if ('IntersectionObserver' in window) new IntersectionObserver(l => visible = l.at(-1).isIntersecting, { threshold: .5 }).observe(ville);
     setInterval(() => { if (seule && visible && !document.hidden && !ville.matches(':focus-within')) montrer(n + 1); }, 7000);
 }
 

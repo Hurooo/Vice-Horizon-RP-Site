@@ -94,7 +94,7 @@ function lancer() {
     };
     tailler(); addEventListener('resize', tailler);
     addEventListener('pointermove', e => { sx = e.clientX / innerWidth * 2 - 1; sy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-    if ('IntersectionObserver' in window) new IntersectionObserver(l => visible = l[0].isIntersecting).observe(toile);
+    if ('IntersectionObserver' in window) new IntersectionObserver(l => visible = l.at(-1).isIntersecting).observe(toile);
     let arret = false;
     const image = ms => {
         if (arret) return;
